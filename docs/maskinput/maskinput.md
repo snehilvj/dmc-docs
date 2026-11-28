@@ -57,8 +57,8 @@ You can also use the `n_submit` and `n_blur` props in a callback to trigger vali
 
 ### Dynamic Masks
 
-Use the `modify` option to change the mask based on the current input value. This example switches between standard and
-American Express credit card formats.
+Use the `modify` prop to change the mask based on the current input value. This example switches between standard credit 
+card formats and American Express formats, which start with 34 or 37.
 
 .. functions_as_props::
 
