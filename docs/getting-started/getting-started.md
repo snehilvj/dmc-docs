@@ -19,8 +19,7 @@ pip install dash>=4.5
 
 ### Requires React 19
 
-`dash-mantine-components>=3 requires React 19.
-Set in your app:
+Dash Mantine Components v3 requires React 19. Set the React version before creating your app:
 
 ```python
 import dash
@@ -28,7 +27,8 @@ dash._dash_renderer._set_react_version("19.2.4")
 
 app = dash.Dash()
 ```
-Or set the React version with an environment variable:
+Or set the REACT_VERSION environment variable when running your app:
+
 ```bash
 REACT_VERSION=19.2.4 python app.py
 ````
