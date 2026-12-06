@@ -68,16 +68,78 @@ from which you should only specify two (for example, `top` and `left`, `bottom` 
 
 .. exec3::docs.floatingwindow.position
 
-### Current Position
 
-The `currentPosition` is a read-only prop that reports the window's current position in the viewport as a dictionary
-with x (left) and y (top) coordinates, in pixels. It is updated after dragging or programmatic position changes.
-Can be used with Dash callbacks and persistence to restore the window's position.
+
+### FloatingWindowResizeHandle
+
+
+Use `FloatingWindowResizeHandle` component to add a resize handle to the floating window.  
+
+The `dimensions` prop on `FloatingWindow` controls the resize behavior:
+
+* `initialWidth` / `initialHeight` – initial size of the window in px
+* `minWidth` / `minHeight` – minimum size the window can be resized to
+* `maxWidth` / `maxHeight` – maximum size the window can be resized to
+
+The resize handle respects `constrainToViewport` and `constrainOffset` props.
+It can be used with keyboard: arrow keys resize the window in 10px steps,
+`Home` and `End` keys set the minimum and maximum size.
+
+
+
+
+.. exec3::docs.floatingwindow.resize
+
+### FloatingWindowResizeHandle defaults
+
+By default, the handle displays a diagonal resize grip (⋰). Use `children` to provide a custom icon or other content.
+
+The handle is positioned in the bottom-right corner of the window and has a default size of 20px by 20px. Its default style is:
+```python
+style= {
+    "position": "absolute",
+    "right": 0,
+    "bottom": 0,
+    "width": 20,
+    "height": 20,
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "cursor": "nwse-resize"
+}
+```
+You can override the default position and size using the corresponding props: `pos`, `right`, `bottom`, `w`, `h`, and `display`.
+
+You can also override any default style or add additional styles using the `style` prop. For example:
+```python
+dmc.FloatingWindowResizeHandle(
+    style={
+        "width": 24,
+        "height": 24,       
+        "backgroundColor": "var(--mantine-color-gray-4)",
+    }
+)
+```
+
+
+### Current Position and Size
+
+`currentPosition` is a read-only prop that reports the window's current position relative to the viewport as a dictionary 
+with `x` (left) and `y` (top) coordinates, in pixels. It is updated after dragging or updating in a callback. Use it with 
+Dash callbacks and persistence to track and restore the window's position.
+
+`currentSize` is a read-only prop that reports the window's current size as a dictionary with `width` and `height` in
+pixels. It is updated after resizing with `FloatingWindowResizeHandle` or the keyboard. Use it with Dash callbacks
+and persistence to track and restore the window's size.
 
 .. exec3::docs.floatingwindow.currentposition
 
 
+### Lock axis
 
+Use the axis prop to restrict window movement to a single axis. Set it to "x" to allow horizontal movement only, or "y" to allow vertical movement only.
+
+.. exec3::docs.floatingwindow.lockaxis
 
 
 

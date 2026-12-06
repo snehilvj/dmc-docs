@@ -1,4 +1,4 @@
-from dash import  Input, Output, State, callback, no_update
+from dash import  Input, Output, State, callback
 import dash_mantine_components as dmc
 
 component = dmc.Box(
@@ -16,9 +16,11 @@ component = dmc.Box(
                     mb="md",
                 ),
                 dmc.Text(
-                    "Drag the window to see how the currentPosition prop updates.",
+                    "Drag the window to see how the currentPosition prop updates."
+                    "Drag the grip icon in the bottom-right corner to see how the currentSize prop updates. ",
                     size="sm",
                 ),
+                dmc.FloatingWindowResizeHandle(),
             ],
             id="floating-window7",
             w=280,
@@ -28,18 +30,27 @@ component = dmc.Box(
             style={"cursor": "move"},
             excludeDragHandleSelector="button",
             initialPosition={"top": 300, "left": 20},
-            display='none'
+            display='none',
+            dimensions={
+                "initialWidth": 260,
+                "maxWidth": 500,
+                "minWidth": 230,
+                "initialHeight": 260,
+                "maxHeight": 400,
+                "minHeight": 220,
+            },
         ),
     ]
 )
 
+
 @callback(
     Output("fw-position7", "children"),
     Input("floating-window7", "currentPosition"),
-
+    Input("floating-window7", "currentSize"),
 )
-def set_position(p ):
-    return f"Current Position: {str(p)}"
+def set_position(p, s ):
+    return f"Current Position: {str(p)}, Current Size: {str(s)}"
 
 
 @callback(
