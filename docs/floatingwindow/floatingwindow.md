@@ -165,3 +165,9 @@ Use the axis prop to restrict window movement to a single axis. Set it to "x" to
 #### FloatingWindow
 
 .. kwargs::FloatingWindow
+
+
+#### FloatingWindowResizeHandle
+.. style_props_text::
+
+.. kwargs::FloatingWindowResizeHandle
