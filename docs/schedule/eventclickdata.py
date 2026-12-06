@@ -5,7 +5,7 @@ from .data import events
 
 
 component = dmc.Box([
-    dmc.Schedule(events=events, id="schedule-clickdata"),
+    dmc.Schedule(events=events, id="schedule-clickdata", view="month"),
     dmc.Modal(
         id="event-modal",
         title="Event details",
@@ -27,5 +27,4 @@ component = dmc.Box([
 def show_event(event):
     if not event:
         return False, "{}"
-
     return True, json.dumps(event, indent=2, default=str)

@@ -14,11 +14,12 @@ component = dmc.Box(
                     justify="space-between",
                     mb="md",
                 ),
+                dmc.Text("This is a floating window. You can drag it around.", fz="sm"),
                 dmc.Text(
                     "Drag the grip icon in the bottom-right corner to resize. "
                     "Use Arrow keys when the handle is focused: "
                     "Left/Right for width, Up/Down for height.",
-                    size="sm",
+                    fz="sm",
                 ),
                 dmc.FloatingWindowResizeHandle()
             ],
@@ -33,12 +34,12 @@ component = dmc.Box(
             display='none',
             constrainOffset=40,
             dimensions={
-                "initialWidth": 260,
+                "initialWidth": 280,
                 "maxWidth": 500,
-                "minWidth": 200,
+                "minWidth": 240,
                 "initialHeight": 260,
                 "maxHeight": 400,
-                "minHeight": 220,
+                "minHeight": 240,
             },
         ),
     ]

@@ -26,7 +26,6 @@ component = dmc.Stack(
     prevent_initial_call=True,
 )
 def update_value(increment, decrement, random_click, value):
-    print("value *********", value)
     if ctx.triggered_id == "rn-increment":
         return value + 1
     if ctx.triggered_id == "rn-decrement":
