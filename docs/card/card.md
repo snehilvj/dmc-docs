@@ -25,7 +25,6 @@ category: Data Display
 3. If it is in the middle then only left and right margins will be negative.
 
 
-
 ### Horizontal Orientation 
 
 .. exec::docs.card.horizontal
