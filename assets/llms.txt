@@ -27,8 +27,7 @@ pip install dash>=4.5
 
 ### Requires React 19
 
-`dash-mantine-components>=3 requires React 19.
-Set in your app:
+Dash Mantine Components v3 requires React 19. Set the React version before creating your app:
 
 ```python
 import dash
@@ -36,7 +35,8 @@ dash._dash_renderer._set_react_version("19.2.4")
 
 app = dash.Dash()
 ```
-Or set the React version with an environment variable:
+Or set the REACT_VERSION environment variable when running your app:
+
 ```bash
 REACT_VERSION=19.2.4 python app.py
 ````
@@ -2165,6 +2165,231 @@ This component supports Styles API. With Styles API, you can customize styles of
 
 - value (string; required):
     Value to be copied to clipboard.
+
+## Toggle  
+A toggleable button with active/inactive states  
+Category: Buttons  
+
+### Usage
+
+Toggle is a button that can be toggled between active and inactive states.
+
+```python
+import dash_mantine_components as dmc
+from dash_iconify import DashIconify
+
+component = dmc.Group(
+    [
+        dmc.Toggle(
+            DashIconify(icon="tabler:bold", height=18),
+            **{"aria-label": "Bold"},
+        ),
+        dmc.Toggle(
+            DashIconify(icon="tabler:italic", height=18),
+            **{"aria-label": "Italic"},
+        ),
+        dmc.Toggle(
+            DashIconify(icon="tabler:underline", height=18),
+            **{"aria-label": "Underline"},
+        ),
+    ]
+)
+```
+### Auto contrast
+
+
+Set `autoContrast` prop to automatically adjust icon color based on the active toggle
+background color, for example with `variant="filled"` and light colors.
+
+
+```python
+import dash_mantine_components as dmc
+from dash_iconify import DashIconify
+
+component = dmc.Group(
+    [
+        dmc.Toggle(
+            DashIconify(icon="tabler:bold", height=18),
+            active=True,
+            variant="filled",
+            color="lime.4",
+            **{"aria-label": "Bold"},
+        ),
+        dmc.Toggle(
+            DashIconify(icon="tabler:bold", height=18),
+            active=True,
+            variant="filled",
+            autoContrast=True,
+            color="lime.4",
+            **{"aria-label": "Bold"},
+        ),
+
+    ]
+)
+```
+### Auto width
+
+By default, `Toggle` renders as a square button. Set `autoWidth` to allow
+the width to adjust to content.
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.Group(
+    [
+        dmc.Toggle("Save", autoWidth=True),
+        dmc.Toggle("Active", autoWidth=True, active=True),
+        dmc.Toggle("Disabled", autoWidth=True, disabled=True),
+    ]
+)
+```
+### Configurator
+
+### Accessibility
+`Toggle` renders a button element with aria-pressed attribute that reflects the active state. When using icon-only
+toggles, provide an aria-label prop so that screen readers can announce the button purpose.
+
+
+### Styles API
+
+
+This component supports Styles API. With Styles API, you can customize styles of any inner element. See the Styling and Theming sections of these docs for more information.
+
+
+#### Toggle Selectors
+
+
+| Selector | Static selector | Description |
+|----------|----------------|-------------|
+| root | .mantine-Toggle-root | Root element |
+
+#### Toggle CSS variables
+
+| Selector | Variable | Description |
+|----------|----------|-------------|
+| root | --toggle-size | Controls toggle `height` and `min-width` |
+| root | --toggle-radius | Controls `border-radius` |
+| root | --toggle-active-bg | Controls active state `background-color` |
+| root | --toggle-active-hover | Controls active state hover `background-color` |
+| root | --toggle-active-color | Controls active state text `color` |
+
+#### Toggle data attributes
+
+| Selector | Attribute | Condition | Value |
+|----------|-----------|-----------|-------|
+| root | data-active | Toggle is in active state | - |
+| root | data-disabled | `disabled` prop is set | - |
+| root | data-auto-width | `autoWidth` prop is set | - |
+
+
+
+### Keyword Arguments
+#### Toggle
+
+- children (a list of or a singular dash component, string or number; optional):
+    Toggle content, usually an icon or short text.
+
+- id (string; optional):
+    Unique ID to identify this component in Dash callbacks.
+
+- active (boolean; optional):
+    Active (pressed) state, `False` by default.
+
+- aria-* (string; optional):
+    Wild card aria attributes.
+
+- attributes (boolean | number | string | dict | list; optional):
+    Passes attributes to inner elements of a component.  See Styles
+    API docs.
+
+- autoContrast (boolean; optional):
+    Determines whether icon color with filled variant should be
+    changed based on the given `color` prop.
+
+- autoWidth (boolean; optional):
+    If set, the toggle width adjusts to content instead of being
+    square, `False` by default.
+
+- className (string; optional):
+    Class added to the root element, if applicable.
+
+- classNames (dict; optional):
+    Adds custom CSS class names to inner elements of a component.  See
+    Styles API docs.
+
+- color (optional):
+    Key of `theme.colors` or any valid CSS color, `theme.primaryColor`
+    by default.
+
+- darkHidden (boolean; optional):
+    Determines whether component should be hidden in dark color scheme
+    with `display: none`.
+
+- data-* (string; optional):
+    Wild card data attributes.
+
+- disabled (boolean; optional):
+    If set, the toggle is disabled.
+
+- hiddenFrom (string; optional):
+    Breakpoint above which the component is hidden with `display:
+    none`.
+
+- lightHidden (boolean; optional):
+    Determines whether component should be hidden in light color
+    scheme with `display: none`.
+
+- loading_state (dict; optional):
+    Object that holds the loading state object coming from
+    dash-renderer. For use with dash<3.
+
+    `loading_state` is a dict with keys:
+
+- mod (string | dict | list of string | dicts; optional):
+    Element modifiers transformed into `data-` attributes. For
+    example: "xl" or {"data-size": "xl"}. Can also be a list of
+    strings or dicts for multiple modifiers. Falsy values are removed.
+
+- persisted_props (list of strings; optional):
+    Properties whose user interactions will persist after refreshing
+    the component or the page. Since only `value` is allowed this prop
+    can normally be ignored.
+
+- persistence (string | number | boolean; optional):
+    Used to allow user interactions in this component to be persisted
+    when the component - or the page - is refreshed. If `persisted` is
+    truthy and hasn't changed from its previous value, a `value` that
+    the user has changed while using the app will keep that change, as
+    long as the new `value` also matches what was given originally.
+    Used in conjunction with `persistence_type`. Note:  The component
+    must have an `id` for persistence to work.
+
+- persistence_type (a value equal to: 'local', 'session', 'memory'; optional):
+    Where persisted user changes will be stored: memory: only kept in
+    memory, reset on page refresh. local: window.localStorage, data is
+    kept after the browser quit. session: window.sessionStorage, data
+    is cleared once the browser quit.
+
+- radius (number; optional):
+    Key of `theme.radius` or any valid CSS value to set
+    `border-radius`, `theme.defaultRadius` by default.
+
+- size (optional):
+    Controls toggle height and min-width, `'md'` by default.
+
+- styles (boolean | number | string | dict | list; optional):
+    Adds inline styles directly to inner elements of a component.  See
+    Styles API docs.
+
+- tabIndex (number; optional):
+    tab-index.
+
+- variant (a value equal to: 'filled', 'light'; optional):
+    Toggle variant, `'filled'` by default.
+
+- visibleFrom (string; optional):
+    Breakpoint below which the component is hidden with `display:
+    none`.
 
 ## An Introduction to Charts  
 Getting started with chart components.  
@@ -18193,9 +18418,9 @@ This component supports Styles API. With Styles API, you can customize styles of
 
 - keepMountedMode (a value equal to: 'activity', 'display-none'; optional):
     Controls how inactive panels content is hidden when `keepMounted`
-    is `True`, `'activity'` – hidden with `Activity` component,
-    `'display-none'` – hidden with `display: none` styles default
-    'activity'.
+    is `True`, `'activity'` – hidden with React 19 `Activity`
+    component, `'display-none'` – hidden with `display: none`.
+    default 'display-none'.
 
 - lightHidden (boolean; optional):
     Determines whether component should be hidden in light color
@@ -19047,7 +19272,7 @@ Category: Data Display
 
 ### Simple Example 
 
-Card component is a wrapper around Paper component with styles for CardSection component.
+`Card` component is a wrapper around `Paper` component with styles for `CardSection` component.
 
 ```python
 import dash_mantine_components as dmc
@@ -19060,7 +19285,6 @@ component = dmc.Card(
                 h=160,
                 alt="Norway",
             ),
-             **{"data-orientation": "vertical"},
         ),
         dmc.Group(
             [
@@ -19093,22 +19317,11 @@ component = dmc.Card(
 ```
 ### Card Section
 
-CardSection is a special component that is used to remove Card padding from its children while other elements still have horizontal spacing. CardSection works the following way:
+`CardSection` is a special component that is used to remove `Card` padding from its children while other elements still have horizontal spacing. `CardSection` works the following way:
 
 1. If component is a first child in Card then it has negative top, left and right margins.
-2. If it is a last child in Card then it has negative bottom, left and right margins.
+2. If it is a last child in `Card` then it has negative bottom, left and right margins.
 3. If it is in the middle then only left and right margins will be negative.
-
-
-Note: In DMC v3.0, each `CardSection` requires a `data-orientation` attribute set to "vertical" or "horizontal" to ensure
-correct styling. 
-
-```python
-dmc.CardSection(
-    "Content",
-    **{"data-orientation": "vertical"}
-)
-```
 
 
 ### Horizontal Orientation 
@@ -19162,7 +19375,6 @@ component = dmc.Card(
             inheritPadding=True,
             px="xs",
             withBorder=True,
-             **{"data-orientation": "horizontal"}
         ),
         dmc.CardSection(
             [
@@ -19179,7 +19391,6 @@ component = dmc.Card(
             inheritPadding=True,
             px="md",
             withBorder=True,
-            **{"data-orientation": "horizontal"}
         ),
     ],
     padding="sm",
@@ -19190,8 +19401,8 @@ component = dmc.Card(
 ```
 ##### Border and Padding in CardSection
 
-`withBorder` property will add top and bottom border to CardSection depending on its position relative to other content and sections.
-`inheritPadding` property will add the same left and right padding to CardSection as set in Card component.
+`withBorder` property will add top and bottom border to `CardSection` depending on its position relative to other content and sections.
+`inheritPadding` property will add the same left and right padding to `CardSection` as set in `Card` component.
 
 ```python
 import dash_mantine_components as dmc
@@ -19222,7 +19433,6 @@ component = dmc.Card(
             withBorder=True,
             inheritPadding=True,
             py="xs",
-             **{"data-orientation": "vertical"}
         ),
         dmc.Box(
             children=[
@@ -19241,7 +19451,6 @@ component = dmc.Card(
                 src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-4.png",
                 mt="sm",
             ),
-             **{"data-orientation": "vertical"}
         ),
         dmc.CardSection(
             children=[
@@ -19250,7 +19459,6 @@ component = dmc.Card(
             inheritPadding=True,
             mt="sm",
             pb="md",
-             **{"data-orientation": "vertical"}
         ),
     ],
     withBorder=True,
@@ -19322,7 +19530,7 @@ This component supports Styles API. With Styles API, you can customize styles of
     strings or dicts for multiple modifiers. Falsy values are removed.
 
 - orientation (a value equal to: 'horizontal', 'vertical'; optional):
-    Card orientation @,default,'vertical'.
+    Card orientation default 'vertical'.
 
 - padding (number; optional):
     Controls `padding`, key of `theme.spacing` or any valid CSS value,
@@ -19988,7 +20196,7 @@ This component supports Styles API. With Styles API, you can customize styles of
 - id (string; optional):
     Unique ID to identify this component in Dash callbacks.
 
-- active (number; default 0):
+- active (number; optional):
     The index of the current slide. Read only.  Use initialSlide to
     set the current slide.
 
@@ -20040,7 +20248,7 @@ This component supports Styles API. With Styles API, you can customize styles of
     Determines whether gap between slides should be treated as part of
     the slide size, `True` by default.
 
-- initialSlide (number; default 0):
+- initialSlide (number; optional):
     Index of initial slide.
 
 - lightHidden (boolean; optional):
@@ -20825,6 +21033,806 @@ This component supports Styles API. With Styles API, you can customize styles of
     Breakpoint below which the component is hidden with `display:
     none`.
 
+## Lightbox  
+Full-screen photo and image viewer  with carousel navigation.  
+Category: Data Display  
+
+### Simple Example
+
+`Lightbox` is a full-screen photo and image viewer built on [embla carousel](https://www.embla-carousel.com/).
+Click any image to open the lightbox:
+
+```python
+import dash_mantine_components as dmc
+from dash import Output, Input, State, callback, ALL, ctx, html
+
+
+images = [
+    "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png",
+    "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-2.png",
+    "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-3.png",
+    "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-4.png",
+    "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-5.png",
+]
+
+slides = [{"src": src} for src in images]
+
+component = dmc.Box(
+    [
+        dmc.Lightbox(
+            id="lightbox-usage",
+            opened=False,
+            slides=slides,
+            currentIndex=0,
+        ),
+        dmc.SimpleGrid(
+            cols=3,
+            children=[
+                html.Div(
+                    dmc.Image(src=src, radius="md"),
+                    style={"cursor": "pointer"},
+                    id={"type": "lightbox-image-usage", "index": i},
+                )
+                for i, src in enumerate(images)
+            ],
+        ),
+    ]
+)
+
+
+
+@callback(
+    Output("lightbox-usage", "opened"),
+    Output("lightbox-usage", "currentIndex"),
+    Input({"type": "lightbox-image-usage", "index": ALL}, "n_clicks"),
+    prevent_initial_call=True,
+)
+def open_lightbox(_):
+    index = ctx.triggered_id["index"]
+    return True, index
+```
+### Slide data
+
+The `slides` prop accepts a list of dictionaries containing slide data. There are two slide types: image (default) and video.
+
+```python 
+slides = [
+    # Image slide (default type)
+    {
+        "src": "image.png",  # Image URL
+        "alt": "Mountain lake",  # Alt text, always set it for screen readers
+        "caption": "Mountain lake at sunrise",  # Caption displayed below the slide
+        "thumbSrc": "image-small.png",  # Custom thumbnail URL, src is used if not set    
+        "renderThumb": {"function": "customThumb"}, # Custom thumbnail component, see below
+        "srcSet": "image-2x.png 2x",  # Optional srcset for responsive images
+        "sizes": "(max-width: 600px) 100vw, 50vw",  # Optional sizes attribute
+        "loading": "lazy",  # Optional loading attribute
+    },
+
+    # Video slide
+    {
+        "type": "video",
+        "src": "video.mp4",
+        "label": "Product demo",  # Accessible video label
+        "poster": "poster.png",  # Poster image, also used as thumbnail
+        "thumbSrc": "poster-small.png",  # Custom thumbnail URL, poster is used if not set   
+        "renderThumb": {"function": "customThumb"}, # Custom thumbnail component, see below
+        "autoPlay": True,  # Auto-play when the slide becomes active
+        "tracks": [
+            {
+                "src": "captions.vtt",
+                "kind": "captions",
+                "srcLang": "en",
+                "label": "English",
+            }
+        ],
+    },
+    
+     # Custom slide
+    {
+        "type": 'custom',
+        "render": {"function": "customSlide"},  # Custom slide component see below
+        "thumbSrc": 'thumb.png', # Custom thumbnail URL
+        "renderThumb": {"function": "customThumb"}, # Custom thumbnail component, see below
+    },
+]
+```
+
+
+
+### Video slides
+
+Set `type: 'video'` on a slide to render a `<video>` element. Videos are paused
+when the slide is changed. The `poster` image is used as the thumbnail.
+
+```python
+from dash import callback, Input, Output
+import dash_mantine_components as dmc
+
+video_url = "https://www.w3schools.com/html/mov_bbb.mp4"
+image_url = "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images"
+
+slides = [
+    {
+        "type": "video",
+        "src": video_url,
+        "poster": f"{image_url}/bg-2.png",
+        "caption": "Play this video, then navigate to the next slide – it pauses automatically",
+        "autoPlay": True,
+    },
+    {
+        "src": f"{image_url}/bg-1.png",
+        "caption": "Image slide",
+    },
+    {
+        "type": "video",
+        "src": video_url,
+        "poster": f"{image_url}/bg-4.png",
+        "caption": "Another video - autoPlay is False",
+    },
+    {
+        "src": f"{image_url}/bg-3.png",
+        "caption": "Another image",
+    },
+]
+
+component = dmc.Box([
+    dmc.Lightbox(
+        id="lightbox-video",
+        opened=False,
+        slides=slides,
+        withThumbnails=True,
+    ),
+    dmc.Button("Open lightbox with videos", id="open-lightbox-video"),
+])
+
+
+@callback(
+    Output("lightbox-video", "opened"),
+    Input("open-lightbox-video", "n_clicks"),
+    prevent_initial_call=True,
+)
+def open_lightbox(n):
+    return True
+```
+### All Features Example
+
+This example sets `Zoom`, `thumbnails`, `fullscreen`, `download` and `loop` features.
+
+#### Zoom
+
+Enable image zoom with the `withZoom` prop. On desktop, click an image to zoom in, scroll wheel to
+adjust zoom level, and drag or use arrow keys to pan when zoomed. On mobile, double-tap to zoom and
+pinch to adjust. Use `zoomMaxScale` to change the maximum zoom scale (`3` by default).
+
+
+#### Thumbnails
+
+Set `withThumbnails` to display the thumbnail strip at the bottom. Users can hide it
+with the `T` key or the toolbar button:
+
+#### Download
+Set `withDownload=True` to adds download button to toolbar.  Default is false
+
+#### Fullscreen
+Set `withFullscreen=True` to add a fullscreen toggle to toolbar.  Default is false
+
+#### Loop navigation
+
+Set `loop=True` to enable infinite wrapping at the ends of the slide list:
+
+
+```python
+import dash_mantine_components as dmc
+from dash import Output, Input, State, callback, ALL, ctx, html
+
+
+images = [
+    "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png",
+    "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-2.png",
+    "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-3.png",
+    "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-4.png",
+    "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-5.png",
+]
+
+slides = [{"src": src} for src in images]
+
+component = dmc.Box(
+    [
+        dmc.Lightbox(
+            id="lightbox-all",
+            opened=False,
+            slides=slides,
+            currentIndex=0,
+            withZoom=True,
+            withThumbnails=True,
+            withFullscreen=True,
+            withDownload=True,
+            loop=True
+        ),
+        dmc.SimpleGrid(
+            cols=3,
+            children=[
+                html.Div(
+                    dmc.Image(src=src, radius="md"),
+                    style={"cursor": "pointer"},
+                    id={"type": "lightbox-image-all", "index": i},
+                )
+                for i, src in enumerate(images)
+            ],
+        ),
+    ]
+)
+
+
+
+@callback(
+    Output("lightbox-all", "opened"),
+    Output("lightbox-all", "currentIndex"),
+    Input({"type": "lightbox-image-all", "index": ALL}, "n_clicks"),
+    prevent_initial_call=True,
+)
+def open_lightbox(_):
+    index = ctx.triggered_id["index"]
+    return True, index
+```
+### Image loading
+
+By default, only the image of the active slide is loaded when the lightbox is opened, other images
+and thumbnails are loaded lazily. Thumbnails use `src` if `thumbSrc` is not set, set `thumbSrc`
+to a smaller image if the originals are large.
+
+Set the `loading` property on an image slide to change this, for example to preload
+the next slide:
+
+```python
+slides = [
+  { 'src': 'image-1.png', 'alt': 'First' },
+  { 'src': 'image-2.png', 'alt': 'Second', 'loading': 'eager' },
+]
+```
+
+### Slide transition
+
+By default, slides are changed instantly when arrow buttons or keyboard are used.
+Set `withSlideTransition` to animate slide changes. Use `emblaOptions={{ duration: 40 }}`
+to change the animation speed. Embla duration is not in milliseconds, values between 20 and 60
+are recommended:
+
+
+```python
+from dash import html, callback, Input, Output
+import dash_mantine_components as dmc
+
+slides = [
+    {"src": "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png"},
+    {"src": "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-2.png"},
+    {"src": "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-3.png"},
+    {"src": "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-4.png"},
+    {"src": "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-5.png"},
+]
+
+component = dmc.Box([
+    dmc.Lightbox(
+        id="lightbox-transition",
+        opened=False,
+        slides=slides,
+        currentIndex=0,
+        withSlideTransition=True,
+        withThumbnails=True,
+    ),
+    dmc.Button("Open lightbox with slide transition", id="open-lightbox-transition"),
+])
+
+
+
+@callback(
+    Output("lightbox-transition", "opened"),
+    Input("open-lightbox-transition", "n_clicks"),
+    prevent_initial_call=True,
+)
+def open_lightbox(n):
+    return True
+```
+### Embla options
+
+Use `emblaOptions` prop to pass [options](https://www.embla-carousel.com/api/options/) to
+the embla carousel. `loop` and `startIndex` options cannot be set this way, use `loop` and
+`currentIndex` props instead:
+
+```python
+dmc.Lightbox(
+    slides=[],
+    emblaOptions={'dragFree': False, 'duration': 30, 'align': 'center'}
+)
+```
+###  z-index
+
+`zIndex` controls the `z-index` of the overlay and the content elements, `400` by default:
+
+```python
+dmc.Lightbox(
+    slides=[],
+    zIndex=1000
+)
+```
+
+### Open close transition
+
+
+Use `transitionProps` to change the animation of the content, it accepts the same options
+as the [Transition](https://mantine.dev/core/transition/) component. The overlay always fades. To change only
+the duration (`200` by default), use `transitionDuration`:
+
+
+```python
+from dash import html, callback, Input, Output, State
+import dash_mantine_components as dmc
+
+slides = [
+    {"src": f"https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-{i}.png"}
+    for i in range(1, 6)
+]
+
+component = dmc.Box([
+    dmc.Lightbox(
+        id="lightbox-oc-transition",
+        opened=False,
+        slides=slides,
+        transitionProps={"transition": "pop", "duration": 400},
+    ),
+    dmc.Group([
+        dmc.Select(
+            label="Transition",
+            data=["fade", "pop", "scale", "slide-up", "slide-down", "rotate-left"],
+            value="slide-up",
+            id="lightbox-oc-transition-sel",
+            allowDeselect=False,
+        ),
+        dmc.Button("Open lightbox", id="open-lightbox-oc-transition"),
+    ], align="flex-end"),
+])
+
+
+
+@callback(
+    Output("lightbox-oc-transition", "opened"),
+    Input("open-lightbox-oc-transition", "n_clicks"),
+    prevent_initial_call=True,
+)
+def open_lightbox(n):
+    return True
+
+
+@callback(
+    Output("lightbox-oc-transition", "transitionProps"),
+    Input("lightbox-oc-transition-sel", "value"),
+)
+def update_transition(transition):
+    return {"transition": transition, "duration": 400}
+```
+### Disable animations
+Set `transitionProps={ 'duration': 0 }` to open and close the lightbox without animation
+
+### Swipe to close
+On mobile, swiping down closes the lightbox. This is enabled by default. Set `closeOnSwipeDown=False` to disable.
+
+```python
+dmc.Lightbox(
+    slides=[],
+    closeOnSwipeDown=False
+)
+```
+
+### Click outside to close
+Set `closeOnClickOutside=True` to close the lightbox when the empty space around the slide content is clicked. It is
+disabled by default to prevent accidental closing.
+
+
+```python
+dmc.Lightbox(
+    slides=[],
+    closeOnClickOutside=True
+)
+```
+
+### Custom Slides
+
+Set `type: 'custom'` and a render function to display any content in a slide. Custom slides do not have a default
+thumbnail, set `renderThumb` or `thumbSrc`:
+
+
+Note: This example uses custom JavaScript defined in the assets folder. Learn more in the "Functions As Props" section of this document.
+
+
+```python
+from dash import callback, Input, Output
+import dash_mantine_components as dmc
+
+slides = [
+    {
+        "src": "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png"
+    },
+    {
+        "type": "custom",
+        "render": {"function": "renderCustomSlide"},
+        "renderThumb": {"function": "renderCustomThumb"},
+        "caption": "Custom slide with render function",
+    },
+    {
+        "type": "custom",
+        "render": {"function": "renderYouTube"},
+        "renderThumb": {"function": "renderYouTubeThumb"},
+        "caption": "Embedded YouTube video",
+    },
+    {
+        "src": "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-3.png"
+    },
+]
+
+component = dmc.Box([
+    dmc.Lightbox(
+        id="lightbox-custom",
+        opened=False,
+        slides=slides,
+        withThumbnails=True,
+    ),
+    dmc.Button("Open lightbox with custom slides", id="open-lightbox-custom"),
+])
+
+
+@callback(
+    Output("lightbox-custom", "opened"),
+    Input("open-lightbox-custom", "n_clicks"),
+    prevent_initial_call=True,
+)
+def open_lightbox(n):
+    return True
+```
+
+```javascript
+var dmcfuncs = window.dashMantineFunctions = window.dashMantineFunctions || {};
+var dmc = window.dash_mantine_components;
+
+dmcfuncs.renderCustomSlide = function ({ active }) {
+    return React.createElement(
+        dmc.Center,
+        { h: "100%" },
+        React.createElement(
+            dmc.Text,
+            { c: "white", size: "xl", fw: 700 },
+            active ? "This slide is active" : "This slide is not active"
+        )
+    );
+};
+
+dmcfuncs.renderCustomThumb = function () {
+    return React.createElement(
+        dmc.Center,
+        {
+            h: "100%",
+            bg: "blue.6",
+            style: { borderRadius: 4 }
+        },
+        React.createElement(
+            dmc.Text,
+            { c: "white", size: "xs" },
+            "Custom"
+        )
+    );
+};
+
+dmcfuncs.renderYouTube = function () {
+    return React.createElement("iframe", {
+        src: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        title: "YouTube video",
+        allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
+        allowFullScreen: true,
+        style: {
+            width: "80vw",
+            height: "45vw",
+            maxHeight: "70vh",
+            border: "none",
+            borderRadius: 8
+        }
+    });
+};
+
+dmcfuncs.renderYouTubeThumb = function () {
+    return React.createElement(
+        dmc.Center,
+        {
+            h: "100%",
+            bg: "red.6",
+            style: { borderRadius: 4 }
+        },
+        React.createElement(
+            dmc.Text,
+            { c: "white", size: "xs" },
+            "YT"
+        )
+    );
+};
+```
+
+
+
+### Accessibility
+
+* Always set the `alt` property on image slides and the `label` property on video slides and custom toolbar items
+* The lightbox has `role="dialog"` and is labelled with `labels.lightboxLabel`, set `aria-label` to change the label of a single lightbox
+* Focus is trapped inside the lightbox and is returned to the previously focused element when it is closed
+* Slide changes are announced with `aria-live="polite"`
+* Inactive slides are hidden from screen readers and removed from the tab order
+
+
+### Labels for screen readers
+
+Use `labels` prop to translate the lightbox. Labels that are not set fall back
+to the default English values.
+
+```python
+labels = {
+    "lightboxLabel": "Galerie",
+    "slideLabel": {"function": "lightboxSlideLabel"},
+    "slidesLabel": "Bilder",
+    "thumbnailLabel": {"function": "lightboxThumbnailLabel"},
+    "previousSlideLabel": "Vorheriges Bild",
+    "nextSlideLabel": "Nächstes Bild",
+    "enterFullscreenLabel": "Vollbild aktivieren",
+    "exitFullscreenLabel": "Vollbild beenden",
+    "showThumbnailsLabel": "Miniaturansichten anzeigen",
+    "hideThumbnailsLabel": "Miniaturansichten ausblenden",
+    "downloadLabel": "Herunterladen",
+    "closeLabel": "Schließen",
+}
+```
+
+
+
+Note: This example uses custom JavaScript defined in the assets folder. Learn more in the "Functions As Props" section of this document.
+
+
+```js
+var dmcfuncs = window.dashMantineFunctions = window.dashMantineFunctions || {};
+
+dmcfuncs.lightboxSlideLabel = function (index, total) {
+    return `Bild ${index} von ${total}`;
+}
+
+dmcfuncs.lightboxThumbnailLabel = function (index) {
+    return `Zu Bild ${index} wechseln`;
+}
+```
+
+
+Here are the default labels set by Mantine:
+
+```tsx
+export const DEFAULT_LABELS: LightboxLabels = {
+  lightboxLabel: 'Gallery',
+  slideLabel: (index, total) => Slide ${index} of ${total},
+  slidesLabel: 'Slides',
+  previousSlideLabel: 'Previous slide',
+  nextSlideLabel: 'Next slide',
+  thumbnailLabel: (index) => Go to slide ${index},
+  enterFullscreenLabel: 'Enter fullscreen',
+  exitFullscreenLabel: 'Exit fullscreen',
+  showThumbnailsLabel: 'Show thumbnails',
+  hideThumbnailsLabel: 'Hide thumbnails',
+  downloadLabel: 'Download',
+  closeLabel: 'Close',
+};
+```
+
+
+### Keyboard shortcuts
+
+Set `withKeyboardEvents={false}` to disable all shortcuts except `Escape`. Shortcuts are ignored
+while focus is inside an input, a video or an interactive element of a custom slide:
+| Key          | Description                                   |
+| ------------ | --------------------------------------------- |
+| `Escape`     | Close lightbox                                |
+| `ArrowLeft`  | Previous slide, pan left when zoomed          |
+| `ArrowRight` | Next slide, pan right when zoomed             |
+| `ArrowUp`    | Pan up when zoomed                            |
+| `ArrowDown`  | Pan down when zoomed                          |
+| `F`          | Toggle fullscreen (requires `withFullscreen`) |
+| `T`          | Toggle thumbnails (requires `withThumbnails`) |
+| `Z`          | Toggle zoom (requires `withZoom`)             |
+
+
+
+### Styles API
+
+
+This component supports Styles API. With Styles API, you can customize styles of any inner element. See the Styling and Theming sections of these docs for more information.
+
+
+#### Lightbox selectors
+
+| Selector | Static selector | Description |
+|----------|----------------|-------------|
+| root | .mantine-Lightbox-root | Root element – holds CSS variables, renders overlay and content |
+| overlay | .mantine-Lightbox-overlay | Background overlay behind the lightbox |
+| content | .mantine-Lightbox-content | Full-screen dialog container with all lightbox controls |
+| toolbar | .mantine-Lightbox-toolbar | Top toolbar wrapper |
+| toolbarGroup | .mantine-Lightbox-toolbarGroup | Left/right toolbar button group |
+| toolbarButton | .mantine-Lightbox-toolbarButton | Individual toolbar action button |
+| counter | .mantine-Lightbox-counter | Slide counter text (e.g. "2 / 5") |
+| slides | .mantine-Lightbox-slides | Slides area wrapper |
+| slidesViewport | .mantine-Lightbox-slidesViewport | Embla viewport (overflow hidden) |
+| slidesContainer | .mantine-Lightbox-slidesContainer | Embla container (flex row of slides) |
+| slide | .mantine-Lightbox-slide | Individual slide wrapper |
+| slideImage | .mantine-Lightbox-slideImage | Image element inside a slide |
+| slideVideo | .mantine-Lightbox-slideVideo | Video element inside a slide |
+| thumbnails | .mantine-Lightbox-thumbnails | Thumbnails strip wrapper |
+| thumbnailsViewport | .mantine-Lightbox-thumbnailsViewport | Thumbnails Embla viewport |
+| thumbnailsContainer | .mantine-Lightbox-thumbnailsContainer | Thumbnails Embla container |
+| thumbnail | .mantine-Lightbox-thumbnail | Individual thumbnail button |
+| thumbnailImage | .mantine-Lightbox-thumbnailImage | Image inside a thumbnail |
+| navigation | .mantine-Lightbox-navigation | Navigation arrows wrapper |
+| navigationButton | .mantine-Lightbox-navigationButton | Previous/next navigation button |
+| caption | .mantine-Lightbox-caption | Caption text below the active slide |
+| closeButton | .mantine-Lightbox-closeButton | Close button |
+
+#### Lightbox CSS variables
+
+| Selector | Variable | Description |
+|----------|----------|-------------|
+| root | --lightbox-transition-duration | Controls transition duration of all animations |
+| root | --lightbox-overlay-color | Controls background overlay color |
+| root | --lightbox-z-index | Controls `z-index` of the overlay and content elements |
+| root | --lightbox-toolbar-height | Controls toolbar height |
+| root | --lightbox-thumbnails-height | Controls thumbnails strip height |
+
+#### Lightbox data attributes
+
+| Selector | Attribute | Condition | Value |
+|----------|-----------|-----------|-------|
+| thumbnail | data-active | Thumbnail corresponds to the currently active slide | - |
+| navigationButton | data-inactive | Navigation button is disabled (first/last slide without loop) | - |
+| slideImage | data-zoom-enabled | `withZoom` prop is set on the lightbox | - |
+| slideImage | data-zoomed | Image is currently zoomed in | - |
+| slideImage | data-dragging | Image is being dragged while zoomed | - |
+
+
+### Keyword Arguments
+#### Lightbox
+
+- id (string; optional):
+    Unique ID to identify this component in Dash callbacks.
+
+- aria-* (string; optional):
+    Wild card aria attributes.
+
+- attributes (boolean | number | string | dict | list; optional):
+    Passes attributes to inner elements of a component.  See Styles
+    API docs.
+
+- className (string; optional):
+    CSS classes applied to the root element.
+
+- classNames (dict; optional):
+    Adds custom CSS class names to inner elements of a component.  See
+    Styles API docs.
+
+- closeOnClickOutside (boolean; optional):
+    Closes lightbox when the empty space around the slide content is
+    clicked, `False` by default.
+
+- closeOnSwipeDown (boolean; optional):
+    Closes lightbox when swiping down on mobile, `True` by default.
+
+- currentIndex (number; optional):
+    Index of the currently displayed slide, updated when the user
+    navigates.
+
+- darkHidden (boolean; optional):
+    Determines whether component should be hidden in dark color scheme
+    with `display: none`.
+
+- data-* (string; optional):
+    Wild card data attributes.
+
+- emblaOptions (dict; optional):
+    Additional Embla carousel options. `loop` and `startIndex` are
+    controlled by the `loop` and `currentIndex` props and cannot be
+    set here.
+
+- hiddenFrom (string; optional):
+    Breakpoint above which the component is hidden with `display:
+    none`.
+
+- labels (dict; optional):
+    Labels used in the component for accessibility and localization.
+    `slideLabel` and `thumbnailLabel` accept a function. See
+    https://www.dash-mantine-components.com/functions-as-props.
+
+    `labels` is a dict with keys:
+
+- lightHidden (boolean; optional):
+    Determines whether component should be hidden in light color
+    scheme with `display: none`.
+
+- loading_state (dict; optional):
+    Object that holds the loading state object coming from
+    dash-renderer. For use with dash<3.
+
+    `loading_state` is a dict with keys:
+
+- loop (boolean; optional):
+    Enables infinite loop navigation, `False` by default.
+
+- mod (string | dict | list of string | dicts; optional):
+    Element modifiers transformed into `data-` attributes. For
+    example: "xl" or {"data-size": "xl"}. Can also be a list of
+    strings or dicts for multiple modifiers. Falsy values are removed.
+
+- opened (boolean; optional):
+    Determines whether the lightbox is opened.
+
+- returnFocus (boolean; optional):
+    Determines whether focus should be returned to the last active
+    element when the lightbox is closed, `True` by default.
+
+- slides (list of boolean | number | string | dict | lists; optional):
+    Array of slide data objects.
+
+- styles (boolean | number | string | dict | list; optional):
+    Adds inline styles directly to inner elements of a component.  See
+    Styles API docs.
+
+- tabIndex (number; optional):
+    tab-index.
+
+- transitionDuration (number; optional):
+    Transition duration in milliseconds, `200` by default.
+
+- transitionProps (dict; optional):
+    Props passed down to the `Transition` component that animates the
+    content, the overlay always fades.
+
+- variant (string; optional):
+    variant.
+
+- visibleFrom (string; optional):
+    Breakpoint below which the component is hidden with `display:
+    none`.
+
+- withDownload (boolean; optional):
+    Adds download button to toolbar, `False` by default.
+
+- withFullscreen (boolean; optional):
+    Adds fullscreen toggle to toolbar, `False` by default.
+
+- withKeyboardEvents (boolean; optional):
+    Determines whether keyboard shortcuts (arrows, `F`/`T`/`Z`) are
+    active, `Escape` always closes the lightbox, `True` by default.
+
+- withNavigation (boolean; optional):
+    Shows previous/next navigation arrows, `True` by default.
+
+- withSlideTransition (boolean; optional):
+    Enables animated slide transitions for programmatic navigation,
+    `False` by default.
+
+- withThumbnails (boolean; optional):
+    Shows bottom thumbnail strip, `False` by default.
+
+- withZoom (boolean; optional):
+    Enables image zoom on click/pinch, `False` by default.
+
+- withinPortal (boolean; optional):
+    Determines whether the lightbox should be rendered inside
+    `Portal`, `True` by default.
+
+- zIndex (string | number; optional):
+    `z-index` of the overlay and content elements, `400` by default.
+
+- zoomMaxScale (number; optional):
+    Maximum zoom scale, `3` by default.
+
 ## NumberFormatter  
 Use the NumberFormatter component to format number with thousands/decimal separators and suffix/prefix  
 Category: Data Display  
@@ -20900,6 +21908,292 @@ component = html.Div([
 
 - value (string | number; optional):
     Value to format.
+
+## RollingNumber  
+Animate value changes with rolling digits  
+Category: Data Display  
+
+### Usage
+
+`RollingNumber` animates value changes with rolling digit transitions. Each digit
+independently rolls to its new position when the value changes.
+
+```python
+from dash import callback, Input, Output, State, ctx
+import random
+import dash_mantine_components as dmc
+
+component = dmc.Stack(
+    [
+        dmc.RollingNumber(id="rolling-number", value=1234, fz="36px"),
+        dmc.Group(
+            [
+                dmc.Button("Increment", id="rn-increment"),
+                dmc.Button("Decrement", id="rn-decrement"),
+                dmc.Button("Random", id="rn-random"),
+            ],
+            mt="md",
+        ),
+    ]
+)
+
+
+@callback(
+    Output("rolling-number", "value"),
+    Input("rn-increment", "n_clicks"),
+    Input("rn-decrement", "n_clicks"),
+    Input("rn-random", "n_clicks"),
+    State("rolling-number", "value"),
+    prevent_initial_call=True,
+)
+def update_value(increment, decrement, random_click, value):
+    print("value *********", value)
+    if ctx.triggered_id == "rn-increment":
+        return value + 1
+    if ctx.triggered_id == "rn-decrement":
+        return value - 1
+    return random.randint(1000, 9999)
+```
+### Prefix and suffix
+
+Set `prefix` and `suffix` props to add static text before or after the animated number.
+Use `thousandSeparator` to separate thousands and `decimalScale` with `fixedDecimalScale`
+to control decimal formatting:
+
+
+```python
+import random
+from dash import callback, Input, Output, State
+import dash_mantine_components as dmc
+
+component = dmc.Stack(
+    [
+        dmc.RollingNumber(
+            id="rolling-number2",
+            value=99.99,
+            prefix="$ ",
+            suffix=" USD",
+            decimalScale=2,
+            fixedDecimalScale=True,
+            thousandSeparator=True,
+            fz="32px",
+        ),
+        dmc.Group(
+            [
+                dmc.Button("+10.50", id="rn-add-amount"),
+                dmc.Button("-10.50", id="rn-subtract-amount"),
+                dmc.Button("Random", id="rn-random-amount"),
+            ],
+            mt="md",
+        ),
+    ]
+)
+
+
+@callback(
+    Output("rolling-number2", "value"),
+    Input("rn-add-amount", "n_clicks"),
+    Input("rn-subtract-amount", "n_clicks"),
+    Input("rn-random-amount", "n_clicks"),
+    State("rolling-number2", "value"),
+    prevent_initial_call=True,
+)
+def update_value(add, subtract, random_click, value):
+    from dash import ctx
+
+    if ctx.triggered_id == "rn-add-amount":
+        return round(value + 10.5, 2)
+    if ctx.triggered_id == "rn-subtract-amount":
+        return round(value - 10.5, 2)
+    return round(random.random() * 10000, 2)
+```
+### Animation duration
+
+Control animation speed with `animationDuration` prop (in milliseconds, default is `600`).
+Use `timingFunction` prop to change the CSS timing function (default is `ease`):
+
+
+```python
+import random
+
+from dash import callback, Input, Output
+import dash_mantine_components as dmc
+
+component = dmc.Stack(
+    [
+        dmc.Stack(
+            [
+                dmc.Text("200ms", size="sm", c="dimmed"),
+                dmc.RollingNumber(id="rn-number-200", value=500, animationDuration=200, fz="28px"),
+            ],
+            gap="xs",
+        ),
+        dmc.Stack(
+            [
+                dmc.Text("600ms (default)", size="sm", c="dimmed"),
+                dmc.RollingNumber(id="rn-number-600", value=500, animationDuration=600, fz="28px"),
+            ],
+            gap="xs",
+        ),
+        dmc.Stack(
+            [
+                dmc.Text("1200ms", size="sm", c="dimmed"),
+                dmc.RollingNumber(id="rn-number-1200", value=500, animationDuration=1200, fz="28px"),
+            ],
+            gap="xs",
+        ),
+        dmc.Button("Random", id="rn-random-button", w=200),
+    ]
+)
+
+
+@callback(
+    Output("rn-number-200", "value"),
+    Output("rn-number-600", "value"),
+    Output("rn-number-1200", "value"),
+    Input("rn-random-button", "n_clicks"),
+    prevent_initial_call=True,
+)
+def update_value(n):
+    value = random.randint(0, 999)
+    return value, value, value
+```
+### Text selection and copying
+
+Selecting and copying `RollingNumber` always produces the value as it is displayed,
+for example `$ 1,234.56 USD`. Animated digits are not selectable, text selection
+is handled by a transparent copy of the formatted value rendered on top of them.
+
+
+### Styles API
+
+
+This component supports Styles API. With Styles API, you can customize styles of any inner element. See the Styling and Theming sections of these docs for more information.
+
+
+
+#### RollingNumber selectors
+
+| Selector | Static selector | Description |
+|----------|----------------|-------------|
+| root | .mantine-RollingNumber-root | Root element |
+| digit | .mantine-RollingNumber-digit | Wrapper of a single digit, clips the digits column |
+| digitColumn | .mantine-RollingNumber-digitColumn | Column of digits inside `digit`, animated on value change |
+| char | .mantine-RollingNumber-char | Non-digit character: prefix, suffix, decimal and thousands separators |
+
+#### RollingNumber CSS variables
+
+| Selector | Variable | Description |
+|----------|----------|-------------|
+| root | --rn-duration | Controls animation duration |
+| root | --rn-timing-function | Controls animation timing function |
+
+#### RollingNumber data attributes
+
+| Selector | Attribute | Condition | Value |
+|----------|-----------|-----------|-------|
+| root | data-tabular-numbers | `tabularNumbers` prop is set | - |
+
+
+
+### Keyword Arguments
+#### RollingNumber
+
+- id (string; optional):
+    Unique ID to identify this component in Dash callbacks.
+
+- animationDuration (number; optional):
+    Animation duration in milliseconds, `600` by default.
+
+- aria-* (string; optional):
+    Wild card aria attributes.
+
+- attributes (boolean | number | string | dict | list; optional):
+    Passes attributes to inner elements of a component.  See Styles
+    API docs.
+
+- className (string; optional):
+    Class added to the root element, if applicable.
+
+- classNames (dict; optional):
+    Adds custom CSS class names to inner elements of a component.  See
+    Styles API docs.
+
+- darkHidden (boolean; optional):
+    Determines whether component should be hidden in dark color scheme
+    with `display: none`.
+
+- data-* (string; optional):
+    Wild card data attributes.
+
+- decimalScale (number; optional):
+    Number of decimal places to display.
+
+- decimalSeparator (string; optional):
+    Character used as a decimal separator, `'.'` by default.
+
+- fixedDecimalScale (boolean; optional):
+    If set, trailing zeros are added to match `decimalScale`, `False`
+    by default.
+
+- hiddenFrom (string; optional):
+    Breakpoint above which the component is hidden with `display:
+    none`.
+
+- lightHidden (boolean; optional):
+    Determines whether component should be hidden in light color
+    scheme with `display: none`.
+
+- loading_state (dict; optional):
+    Object that holds the loading state object coming from
+    dash-renderer. For use with dash<3.
+
+    `loading_state` is a dict with keys:
+
+- mod (string | dict | list of string | dicts; optional):
+    Element modifiers transformed into `data-` attributes. For
+    example: "xl" or {"data-size": "xl"}. Can also be a list of
+    strings or dicts for multiple modifiers. Falsy values are removed.
+
+- prefix (string; optional):
+    Prefix added before the value.
+
+- styles (boolean | number | string | dict | list; optional):
+    Adds inline styles directly to inner elements of a component.  See
+    Styles API docs.
+
+- suffix (string; optional):
+    Suffix added after the value.
+
+- tabIndex (number; optional):
+    tab-index.
+
+- tabularNumbers (boolean; optional):
+    If set, use tabular (monospace) numbers, `True` by default.
+
+- thousandSeparator (string | boolean; optional):
+    Character used to separate thousands, set to `True` for `','`,
+    `False` by default.
+
+- timingFunction (string; optional):
+    CSS timing function for animation, `'ease'` by default.
+
+- value (number; required):
+    Number value to display.
+
+- variant (string; optional):
+    variant.
+
+- visibleFrom (string; optional):
+    Breakpoint below which the component is hidden with `display:
+    none`.
+
+- withLiveRegion (boolean; optional):
+    If set, the root element acts as an `aria-live="polite"` region
+    (`role="status"`) and screen readers announce every value
+    change. When `False`, the root uses `role="img"` so the current
+    value is still accessible but updates are not announced. `False`
+    by default.
 
 ## Spoiler  
 Use the Spoiler component to hide long sections of content.  
@@ -33587,6 +34881,557 @@ This component supports Styles API. With Styles API, you can customize styles of
 - wrapperProps (dict with strings as keys and values of type boolean | number | string | dict | list; optional):
     Props passed down to the root element.
 
+## MaskInput  
+Input with mask pattern for formatted text entry  
+Category: Inputs  
+
+### Basic Usage
+
+
+`MaskInput` is an input component that guides users to enter text in a specific format, such as a phone number, date,
+or credit card number. The `mask` prop defines the format, including editable characters and fixed separators.
+
+See the [Mask Pattern Syntax](#mask-pattern-syntax) section below for more details.
+
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.MaskInput(mask="(999) 999-9999", placeholder="(___) ___-____")
+```
+`MaskInput` supports mask options and standard input props, such as `label`, `description`, and `error`.
+
+### value, maskedValue and complete props
+
+Use the `value` prop to set or retrieve the raw, unmasked value.
+
+Use the read-only `maskedValue` prop to retrieve the formatted text displayed in the input.
+
+Use the read-only `complete` prop to determine whether all required mask positions have been filled.
+
+```python
+from dash import Input, Output, callback
+import dash_mantine_components as dmc
+
+component = dmc.Stack([
+    dmc.MaskInput(
+        id="phone-mask",
+        label="Phone number",
+        placeholder="(___) ___-____",
+        w=300,
+        mask="(999) 999-9999",
+    ),
+    dmc.Box(id="phone-mask-output"),
+])
+
+
+@callback(
+    Output("phone-mask-output", "children"),
+    Input("phone-mask", "maskedValue"),
+    Input("phone-mask", "value"),
+    Input("phone-mask", "complete"),
+)
+def show_values(masked_value, value, complete):
+    return [
+        dmc.Text(f"Masked value: {masked_value}"),
+        dmc.Text(f"Raw value: {value}"),
+        dmc.Text(f"Complete: {complete}"),
+    ]
+```
+### Success and Error states
+
+Use the `error` and `success` props to display validation feedback and apply the corresponding input styles.
+
+This example uses the `complete` prop to trigger a callback that updates the input's `error` and `success` styles and message.
+
+```python
+from dash import Input, Output, State, callback
+import dash_mantine_components as dmc
+
+component = dmc.MaskInput(
+    id="mask-input-complete",
+    label="Phone number",
+    placeholder="(___) ___-____",
+    w=300,
+    required=True,
+    mask="(999) 999-9999"
+)
+
+@callback(
+    Output("mask-input-complete", "success"),
+    Output("mask-input-complete", "error"),
+    Input("mask-input-complete", "complete"),
+)
+def mask_input_complete(complete):
+    if complete:
+        return True, ""
+    else:
+        return "", "Please enter phone number with area code"
+```
+You can also use the `n_submit` and `n_blur` props in a callback to trigger validation when the user presses Enter or leaves the input.
+
+```python
+from dash import Input, Output, callback
+import dash_mantine_components as dmc
+
+component = dmc.MaskInput(
+    id="mask-input-validation",
+    label="Phone number",
+    placeholder="(___) ___-____",
+    w=300,
+    required=True,
+    mask="(999) 999-9999"
+)
+
+@callback(
+    Output("mask-input-validation", "success"),
+    Output("mask-input-validation", "error"),
+    Input("mask-input-validation", "n_blur"),
+    Input("mask-input-validation", "complete"),
+)
+def mask_input_validation(n_blur, complete):
+    if n_blur is None:
+        return "", ""
+    if complete:
+        return True, ""
+    else:
+        return "", "Please enter phone number with area code"
+```
+### Dynamic Masks
+
+Use the `modify` prop to change the mask based on the current input value. This example switches between standard credit 
+card formats and American Express formats, which start with 34 or 37.
+
+
+Note: This example uses custom JavaScript defined in the assets folder. Learn more in the "Functions As Props" section of this document.
+
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.MaskInput(
+    label="Credit card",
+    placeholder="____ ____ ____ ____",
+    mask="9999 9999 9999 9999",
+    modify={"function": "creditCardMask"},
+)
+```
+
+```javascript
+var dmcfuncs = window.dashMantineFunctions =
+    window.dashMantineFunctions || {};
+
+dmcfuncs.creditCardMask = function (value) {
+    if (/^3[47]/.test(value)) {
+        return { mask: "9999 999999 99999" };
+    }
+    return undefined;
+};
+```
+
+
+### Custom Tokens
+
+Use the `tokens` prop to define custom characters in the mask. Each token maps to a regex pattern provided as a string.
+
+DMC converts these strings to JavaScript `RegExp` objects in the browser.
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.MaskInput(
+      label="Hex color",
+      placeholder="#______",
+      mask="\#hhhhhh",
+      tokens={ "h": "[0-9a-fA-F]"}
+)
+```
+### Transforming Input
+
+Use the `transform` prop to convert each character before validation. This example automatically converts input to
+uppercase, allowing lowercase letters to match the `A` token.
+
+
+Note: This example uses custom JavaScript defined in the assets folder. Learn more in the "Functions As Props" section of this document.
+
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.Stack(
+    [
+        dmc.MaskInput(
+            label="Promo code",
+            placeholder="AAA-9999",
+            mask="AAA-9999",
+            transform={"function": "uppercase"},
+            slotChar="XXX-0000",
+        ),
+        dmc.Text(
+            "Type lowercase letters – they will be auto-uppercased",
+            size="sm",
+            mt="sm",
+            c="dimmed",
+        ),
+    ]
+)
+```
+
+```javascript
+var dmcfuncs = window.dashMantineFunctions =
+    window.dashMantineFunctions || {};
+
+dmcfuncs.uppercase = (char) => char.toUpperCase();
+```
+
+### Mask List format
+
+For more control over the characters accepted at each position, use the list format for `mask`. Each item can be a string
+literal or a dictionary with a key of `regex` and value containing a regular expression pattern. This is useful for 
+defining formats that cannot be expressed with the built-in mask tokens.
+
+
+se, allowing lowercase letters to match the `A` token.
+
+
+Note: This example uses custom JavaScript defined in the assets folder. Learn more in the "Functions As Props" section of this document.
+
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.MaskInput(
+    label="Time (HH:MM)",
+    placeholder="__:__",
+    mask={"function": "timeMask"},
+)
+```
+
+```javascript
+var dmcfuncs = window.dashMantineFunctions =
+    window.dashMantineFunctions || {};
+
+dmcfuncs.timeMask = () =>  [/[0-2]/, /\d/, ":", /[0-5]/, /\d/];
+```
+
+### Disabled State
+
+Set `disabled=True` to prevent the user from editing the input.
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.MaskInput(
+    label="Disabled Input",
+    w=200,
+    disabled=True,
+    mask="99/99/9999",
+    placeholder="mm/dd/yyyy"
+)
+```
+### Mask Pattern Syntax
+
+Each character in the mask string is either a token, which defines an editable slot, or a literal, which is inserted automatically.
+
+#### Built-in Tokens
+
+- `9` – Any single digit (`[0-9]`)
+- `a` – Any single letter (`[A-Za-z]`)
+- `A` – Any uppercase letter (`[A-Z]`)
+- `*` – Any alphanumeric character (`[A-Za-z0-9]`)
+- `#` – A digit or sign (`[-+0-9]`)
+
+#### Optional Slots
+
+Append `?` after the last required character to make the remaining slots optional.
+
+```python
+dmc.MaskInput(mask="(999) 999-9999? x9999")  # Optional extension
+```
+
+#### Escaping
+
+Prefix a token character with `\` to treat it as a literal:
+
+```python
+dmc.MaskInput(mask=r"\A999")  # "A" is literal, not a token
+```
+
+
+### Styles API
+
+
+This component supports Styles API. With Styles API, you can customize styles of any inner element. See the Styling and Theming sections of these docs for more information.
+
+
+
+| Selector | Static selector | Description |
+|----------|----------------|-------------|
+| wrapper | .mantine-MaskInput-wrapper | Root element of the Input |
+| input | .mantine-MaskInput-input | Input element |
+| section | .mantine-MaskInput-section | Left and right sections |
+| bottomSection | .mantine-MaskInput-bottomSection | Bottom section element, rendered inside the input border at the bottom |
+| root | .mantine-MaskInput-root | Root element |
+| label | .mantine-MaskInput-label | Label element |
+| required | .mantine-MaskInput-required | Required asterisk element, rendered inside label |
+| description | .mantine-MaskInput-description | Description element |
+| error | .mantine-MaskInput-error | Error element |
+| success | .mantine-MaskInput-success | Success element |
+
+### Keyword Arguments
+#### MaskInput
+
+- id (string; optional):
+    Unique ID to identify this component in Dash callbacks.
+
+- alwaysShowMask (boolean; optional):
+    Show mask pattern even when field is empty and unfocused.
+
+- aria-* (string; optional):
+    Wild card aria attributes.
+
+- attributes (boolean | number | string | dict | list; optional):
+    Passes attributes to inner elements of a component.  See Styles
+    API docs.
+
+- autoClear (boolean; optional):
+    Clear value on blur when mask is incomplete, `False` by default.
+
+- autoComplete (string; default 'off'):
+    (string; default "off") Enables the browser to attempt
+    autocompletion based on user history.  For more information, see:
+    https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete.
+
+- className (string; optional):
+    Class added to the root element, if applicable.
+
+- classNames (dict; optional):
+    Adds custom CSS class names to inner elements of a component.  See
+    Styles API docs.
+
+- complete (boolean; optional):
+    (read-only) `True` when all required mask slots are filled.
+
+- darkHidden (boolean; optional):
+    Determines whether component should be hidden in dark color scheme
+    with `display: none`.
+
+- data-* (string; optional):
+    Wild card data attributes.
+
+- description (a list of or a singular dash component, string or number; optional):
+    Contents of `Input.Description` component. If not set, description
+    is not rendered.
+
+- descriptionProps (dict with strings as keys and values of type boolean | number | string | dict | list; optional):
+    Props passed down to the `Input.Description` component.
+
+- disabled (boolean; optional):
+    Sets `disabled` attribute on the `input` element.
+
+- error (a list of or a singular dash component, string or number; optional):
+    Contents of `Input.Error` component. If not set, error is not
+    rendered.
+
+- errorProps (dict with strings as keys and values of type boolean | number | string | dict | list; optional):
+    Props passed down to the `Input.Error` component.
+
+- hiddenFrom (string; optional):
+    Breakpoint above which the component is hidden with `display:
+    none`.
+
+- inputProps (dict with strings as keys and values of type boolean | number | string | dict | list; optional):
+    Props passed down to the `Input` component.
+
+- inputWrapperOrder (list of a value equal to: 'label', 'input', 'description', 'error's; optional):
+    Controls order of the elements, `['label', 'description', 'input',
+    'error']` by default.
+
+- label (a list of or a singular dash component, string or number; optional):
+    Contents of `Input.Label` component. If not set, label is not
+    rendered.
+
+- labelProps (dict with strings as keys and values of type boolean | number | string | dict | list; optional):
+    Props passed down to the `Input.Label` component.
+
+- leftSection (a list of or a singular dash component, string or number; optional):
+    Content section rendered on the left side of the input.
+
+- leftSectionPointerEvents (a value equal to: '-moz-initial', 'inherit', 'initial', 'revert', 'revert-layer', 'unset', 'none', 'auto', 'all', 'fill', 'painted', 'stroke', 'visible', 'visibleFill', 'visiblePainted', 'visibleStroke'; optional):
+    Sets `pointer-events` styles on the `leftSection` element,
+    `'none'` by default.
+
+- leftSectionProps (dict; optional):
+    Props passed down to the `leftSection` element.
+
+- leftSectionWidth (string | number; optional):
+    Left section width, used to set `width` of the section and input
+    `padding-left`, by default equals to the input height.
+
+- lightHidden (boolean; optional):
+    Determines whether component should be hidden in light color
+    scheme with `display: none`.
+
+- loading (boolean; optional):
+    Displays loading indicator in the left or right section default
+    False.
+
+- loadingPosition (a value equal to: 'left', 'right'; optional):
+    Position of the loading indicator default 'right'.
+
+- loading_state (dict; optional):
+    Object that holds the loading state object coming from
+    dash-renderer. For use with dash<3.
+
+    `loading_state` is a dict with keys:
+
+- mask (string | dict with strings as keys and values of type boolean | number | string | dict | list; required):
+    Mask pattern. A string of built-in tokens or a function that
+    returns a string or an array of strings and RegExp objects. See
+    https://www.dash-mantine-components.com/functions-as-props.
+
+- maskedValue (string; optional):
+    (read-only) Value as displayed in the input, e.g. `'(555)
+    123-4567'`.
+
+- mod (string | dict | list of string | dicts; optional):
+    Element modifiers transformed into `data-` attributes. For
+    example: "xl" or {"data-size": "xl"}. Can also be a list of
+    strings or dicts for multiple modifiers. Falsy values are removed.
+
+- modify (boolean | number | string | dict | list; optional):
+    A function called before masking on each keystroke, can return
+    overrides for mask options. See
+    https://www.dash-mantine-components.com/functions-as-props.
+
+- n_blur (number; default 0):
+    Number of times the input has lost focus.
+
+- n_submit (number; default 0):
+    Number of times Enter has been pressed while the input is focused.
+
+- name (string; optional):
+    Name prop.
+
+- persisted_props (list of strings; optional):
+    Properties whose user interactions will persist after refreshing
+    the component or the page. Since only `value` is allowed this prop
+    can normally be ignored.
+
+- persistence (string | number | boolean; optional):
+    Used to allow user interactions in this component to be persisted
+    when the component - or the page - is refreshed. If `persisted` is
+    truthy and hasn't changed from its previous value, a `value` that
+    the user has changed while using the app will keep that change, as
+    long as the new `value` also matches what was given originally.
+    Used in conjunction with `persistence_type`. Note:  The component
+    must have an `id` for persistence to work.
+
+- persistence_type (a value equal to: 'local', 'session', 'memory'; optional):
+    Where persisted user changes will be stored: memory: only kept in
+    memory, reset on page refresh. local: window.localStorage, data is
+    kept after the browser quit. session: window.sessionStorage, data
+    is cleared once the browser quit.
+
+- placeholder (string; optional):
+    Input placeholder.
+
+- pointer (boolean; optional):
+    Determines whether the input should have `cursor: pointer` style,
+    `False` by default.
+
+- radius (number; optional):
+    Key of `theme.radius` or any valid CSS value to set
+    `border-radius`, numbers are converted to rem,
+    `theme.defaultRadius` by default.
+
+- readOnly (boolean; optional):
+    Readonly.
+
+- required (boolean; optional):
+    Adds required attribute to the input and a red asterisk on the
+    right side of label, `False` by default.
+
+- rightSection (a list of or a singular dash component, string or number; optional):
+    Content section rendered on the right side of the input.
+
+- rightSectionPointerEvents (a value equal to: '-moz-initial', 'inherit', 'initial', 'revert', 'revert-layer', 'unset', 'none', 'auto', 'all', 'fill', 'painted', 'stroke', 'visible', 'visibleFill', 'visiblePainted', 'visibleStroke'; optional):
+    Sets `pointer-events` styles on the `rightSection` element,
+    `'none'` by default.
+
+- rightSectionProps (dict; optional):
+    Props passed down to the `rightSection` element.
+
+- rightSectionWidth (string | number; optional):
+    Right section width, used to set `width` of the section and input
+    `padding-right`, by default equals to the input height.
+
+- separate (boolean; optional):
+    When `True`, raw and display values are decoupled.
+
+- showMaskOnFocus (boolean; optional):
+    Show mask placeholder on focus, `True` by default.
+
+- size (optional):
+    Controls input `height` and horizontal `padding`, `'sm'` by
+    default.
+
+- slotChar (string; optional):
+    Character displayed in unfilled slots, `'_'` by default. Set to
+    `None` to hide slot characters.
+
+- styles (boolean | number | string | dict | list; optional):
+    Adds inline styles directly to inner elements of a component.  See
+    Styles API docs.
+
+- success (a list of or a singular dash component, string or number; optional):
+    Determines whether the input should have success styles.
+
+- successProps (dict with strings as keys and values of type boolean | number | string | dict | list; optional):
+    Props passed down to the `Input.Success` component.
+
+- tabIndex (number; optional):
+    tab-index.
+
+- tokens (dict; optional):
+    Custom tokens that override or extend the built-in ones. Keys are
+    single characters used in `mask`, values are regular expression
+    strings matching one character, e.g. `{'h': '[0-9a-fA-F]'}`.
+
+    `tokens` is a dict with keys:
+
+- transform (boolean | number | string | dict | list; optional):
+    A function to transform each character before validation and
+    insertion, e.g. to uppercase. See
+    https://www.dash-mantine-components.com/functions-as-props.
+
+- value (string; default ''):
+    Raw (unmasked) value, e.g. `'5551234567'` for mask `'(999)
+    999-9999'`. Can be set from a callback.
+
+- variant (string; optional):
+    variant.
+
+- visibleFrom (string; optional):
+    Breakpoint below which the component is hidden with `display:
+    none`.
+
+- withAsterisk (boolean; optional):
+    Determines whether the required asterisk should be displayed.
+    Overrides `required` prop. Does not add required attribute to the
+    input. `False` by default.
+
+- withErrorStyles (boolean; optional):
+    Determines whether the input should have red border and red text
+    color when the `error` prop is set, `True` by default.
+
+- withSuccessStyles (boolean; optional):
+    Determines whether the input should have green border when the
+    `success` prop is set @,default,True.
+
+- wrapperProps (dict with strings as keys and values of type boolean | number | string | dict | list; optional):
+    Props passed down to the root element.
+
 ## NumberInput  
 Use NumberInput to provide a field for entering numbers in your app with ability to set min, max and step.  
 Category: Inputs  
@@ -43807,11 +45652,11 @@ def update(n):
     collapsed. When `False`, the element is unmounted after the exit
     animation. default True.
 
-- keepMountedMode (a value equal to: 'activity', 'display-none'; optional):
+- keepMountedMode (a value equal to: 'activity', 'display-none'; default 'display-none'):
     Controls how the element is hidden when `keepMounted` is set:
     `'activity'` – hidden with React 19 `Activity` component,
-    `'display-none'` – hidden with `display: none` styles default
-    'activity'.
+    `'display-none'` – hidden with `display: none` default
+    'display-none'.
 
 - lightHidden (boolean; optional):
     Determines whether component should be hidden in light color
@@ -44442,6 +46287,670 @@ This component supports Styles API. With Styles API, you can customize styles of
 - withBorder (boolean; optional):
     Adds border to the root element.
 
+## Schedule  
+Schedule component with day, week, month and year views  
+Category: Miscellaneous  
+
+### Usage
+
+Schedule is a unified component that combines all schedule views (Day, Week, Month, Year) with automatic
+view switching. Use the view selector in the header to switch between different views.
+
+```python
+import dash_mantine_components as dmc
+from .data import events
+
+component = dmc.Schedule(events=events)
+```
+```python
+
+from datetime import datetime, timedelta
+
+today = datetime.now().date()
+tomorrow = today + timedelta(days=1)
+
+events = [
+    {
+        "id": 1,
+        "title": "Morning Standup",
+        "start": f"{today} 09:00:00",
+        "end": f"{today} 09:30:00",
+        "color": "blue",
+    },
+    {
+        "id": 2,
+        "title": "Team Meeting",
+        "start": f"{today} 10:00:00",
+        "end": f"{today} 11:30:00",
+        "color": "green",
+    },
+    {
+        "id": 3,
+        "title": "Code Review",
+        "start": f"{tomorrow} 14:00:00",
+        "end": f"{tomorrow} 15:00:00",
+        "color": "violet",
+    },
+    {
+        "id": 4,
+        "title": "All Day Conference",
+        "start": f"{today} 00:00:00",
+        "end": f"{tomorrow} 00:00:00",
+        "color": "red",
+    },
+]
+```
+
+```python
+import dash_mantine_components as dmc
+from .data import events
+
+component = dmc.Schedule(events=events)
+```
+
+###  Date and View
+
+Use the `date` and `view` prop to set the initial date and view, or update it in a callback.
+
+```python
+from datetime import datetime, timedelta
+
+import dash_mantine_components as dmc
+from dash import callback, Input, Output
+from .data import events
+
+today = datetime.now().date()
+tomorrow = today + timedelta(days=1)
+
+component = dmc.Box([
+    dmc.Text(id="schedule-date-view-out", mb="sm"),
+    dmc.Divider(mb="md"),
+    dmc.Schedule(
+        id="schedule-date-view",
+        events=events,
+        date=tomorrow,
+        view="month"
+    )
+])
+
+@callback(
+    Output("schedule-date-view-out", "children"),
+    Input("schedule-date-view", "date"),
+    Input("schedule-date-view", "view")
+)
+def schedule_date_view(date, view):
+    return f"Selected date: {date} Selected view: {view}"
+```
+### Event click data
+Use the `eventClickData` prop to access the event data when a user clicks an event in the Schedule. 
+
+This example displays the complete event data in a modal.
+
+
+```python
+import json
+import dash_mantine_components as dmc
+from dash import Input, Output, State, callback
+from .data import events
+
+
+component = dmc.Box([
+    dmc.Schedule(events=events, id="schedule-clickdata"),
+    dmc.Modal(
+        id="event-modal",
+        title="Event details",
+        centered=True,
+        children=dmc.CodeHighlight(
+            id="event-data",
+            language="json",
+            code="{}",
+        ),
+    ),
+])
+
+@callback(
+    Output("event-modal", "opened"),
+    Output("event-data", "code"),
+    Input("schedule-clickdata", "eventClickData"),
+    prevent_initial_call=True,
+)
+def show_event(event):
+    if not event:
+        return False, "{}"
+
+    return True, json.dumps(event, indent=2, default=str)
+```
+### View-specific props
+
+Use `dayViewProps`, `weekViewProps`, `monthViewProps` and `yearViewProps` to pass props
+to the corresponding view component, for example to set different time ranges for Day and Week views.
+
+For more information on the props available, see the Mantine docs for each view component:
+
+* [DayView](https://mantine.dev/schedule/day-view/) - Single day with time slots
+* [WeekView](https://mantine.dev/schedule/week-view/) - Full week with time slots
+* [MonthView](https://mantine.dev/schedule/month-view/) - Calendar month grid
+* [YearView](https://mantine.dev/schedule/year-view/) - Full year overview
+
+
+```python
+import dash_mantine_components as dmc
+from .data import events
+
+component = dmc.Schedule(
+    events=events,
+    dayViewProps={
+        "startTime": "08:00:00",
+        "endTime": "18:00:00",
+        "intervalMinutes": 30,
+    },
+    weekViewProps={
+        "startTime": "08:00:00",
+        "endTime": "18:00:00",
+        "withWeekendDays": False,
+    },
+    monthViewProps={
+        "withWeekNumbers": True,
+        "firstDayOfWeek": 0,
+    },
+    yearViewProps={
+        "withWeekNumbers": True,
+    },
+)
+```
+### Agenda view
+
+Set `withAgenda` prop to display an "Agenda" button in the header of DayView, WeekView
+and MonthView. When clicked, it opens an `AgendaView` showing events for the currently
+visible date range.
+
+
+```python
+from datetime import datetime, timedelta
+import dash_mantine_components as dmc
+
+today = datetime.now().date()
+tomorrow = today + timedelta(days=1)
+week_start = today - timedelta(days=today.weekday())
+
+events = [
+    {
+        "id": "standup",
+        "title": "Morning Standup",
+        "start": f"{today} 09:00:00",
+        "end": f"{today} 09:30:00",
+        "color": "blue",
+    },
+    {
+        "id": "team-meeting",
+        "title": "Team Meeting",
+        "start": f"{today} 10:00:00",
+        "end": f"{today} 11:30:00",
+        "color": "green",
+    },
+    {
+        "id": "code-review",
+        "title": "Code Review",
+        "start": f"{tomorrow} 14:00:00",
+        "end": f"{tomorrow} 15:00:00",
+        "color": "violet",
+    },
+    {
+        "id": "weekly-review-series",
+        "title": "Weekly review",
+        "start": f"{week_start} 16:00:00",
+        "end": f"{week_start} 17:00:00",
+        "color": "orange",
+        "recurrence": {
+            "rrule": "FREQ=WEEKLY;COUNT=8",
+        },
+    },
+]
+
+component = dmc.Schedule(
+    events=events,
+    withAgenda=True,
+)
+```
+### Recurring events
+
+Schedule automatically expands recurring events for the visible date range in each view.
+See [Recurring events guide](https://mantine.dev/schedule/recurring-events/) for full documentation.
+
+```python
+import dash_mantine_components as dmc
+
+events = [
+    {
+        "id": "schedule-series",
+        "title": "Weekly planning (series)",
+        "start": "2024-01-15 10:00:00",
+        "end": "2024-01-15 11:00:00",
+        "color": "blue",
+        "recurrence": {
+            "rrule": "FREQ=WEEKLY;BYDAY=MO,WE;COUNT=16",
+            "exdate": ["2024-01-17 10:00:00"],
+        },
+    },
+    {
+        "id": "schedule-series-override",
+        "title": "Weekly planning (moved one occurrence)",
+        "start": "2024-01-17 16:00:00",
+        "end": "2024-01-17 17:00:00",
+        "color": "grape",
+        "recurringEventId": "schedule-series",
+        "recurrenceId": "2024-01-17 10:00:00",
+    },
+    {
+        "id": "schedule-one-off",
+        "title": "One-off roadmap review",
+        "start": "2024-01-18 12:00:00",
+        "end": "2024-01-18 13:00:00",
+        "color": "green",
+    },
+]
+
+component = dmc.Schedule(
+     events=events,
+     date='2024-01-15'
+)
+```
+### Background events
+
+Set `display="background"` on an event to render it as a full-width, non-interactive
+block behind regular events. Background events work in Day, Week, and Month views.
+
+```python
+from datetime import datetime
+import dash_mantine_components as dmc
+
+today = datetime.now().date()
+
+events = [
+    {
+        "id": "lunch-block",
+        "title": "Lunch break",
+        "start": f"{today} 12:00:00",
+        "end": f"{today} 13:00:00",
+        "color": "gray",
+        "display": "background",
+    },
+    {
+        "id": "focus-time",
+        "title": "Focus time",
+        "start": f"{today} 14:00:00",
+        "end": f"{today} 16:00:00",
+        "color": "blue",
+        "display": "background",
+    },
+    {
+        "id": "team-meeting",
+        "title": "Team meeting",
+        "start": f"{today} 10:00:00",
+        "end": f"{today} 11:00:00",
+        "color": "violet",
+    },
+    {
+        "id": "code-review",
+        "title": "Code review",
+        "start": f"{today} 14:30:00",
+        "end": f"{today} 15:30:00",
+        "color": "green",
+    },
+]
+
+component = dmc.Schedule(
+    events=events,
+    date=today,
+)
+```
+### Responsive layout
+
+Schedule supports `layout="responsive"` prop that automatically switches between views
+based on the container width. Resize the container below to see the view change.
+On small screens, the month view is replaced with [MobileMonthView](https://mantine.dev/llms/schedule-mobile-month-view.md).
+It takes `weekendDays` and `withWeekendDays` from `monthViewProps`, use `mobileMonthViewProps`
+to override them or to set other mobile-specific options.
+
+
+```python
+import dash_mantine_components as dmc
+from .data import events
+
+component = dmc.Box(
+    dmc.Schedule(events=events, layout="responsive"),
+    style={
+        "resize": "horizontal",
+        "overflow": "auto",
+        "minWidth": 300,
+        "maxWidth": "100%",
+        "border": "2px dashed var(--mantine-color-blue-5)",
+        "borderRadius": 8,
+        "padding": 8,
+    },
+)
+```
+### Labels and Locale
+
+Use [DatesProvider](/components/datesprovider) to set the locale and regional date settings for the calendar.
+
+Use the labels prop to customize the text displayed in the Schedule component. You can provide only the labels you want to change. Any labels not specified will use their default values.
+
+The following are the default labels used by Mantine:
+
+```python
+default_schedule_labels = {
+    "today": "Today",
+    "next": "Next",
+    "previous": "Previous",
+    "more": "More",
+    "day": "Day",
+    "week": "Week",
+    "month": "Month",
+    "year": "Year",
+    "allDay": "All day",
+    "weekday": "Weekday",
+    "timeSlot": "Time slot",
+    "selectMonth": "Select month",
+    "selectYear": "Select year",
+    "switchToDayView": "Switch to day view",
+    "switchToWeekView": "Switch to week view",
+    "switchToMonthView": "Switch to month view",
+    "switchToYearView": "Switch to year view",
+    "viewSelectLabel": "Calendar view",
+    "noEvents": "No events",    
+    "resource": "Resource",
+    "resources": "Resources",
+    "resourceSlot": "Resource time slot",
+    "agenda": "Agenda",
+}
+```
+
+
+```python
+import dash_mantine_components as dmc
+from .data import events
+
+scripts = [
+    "https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.18/dayjs.min.js",  # dayjs
+    "https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.18/locale/fr.min.js",  # french locale
+]
+
+#app = Dash(external_scripts=scripts)
+
+component = dmc.DatesProvider(
+    dmc.Schedule(
+        events=events,
+        labels={
+            "day": "Jour",
+            "week": "Semaine",
+            "month": "Mois",
+            "year": "Année",
+            "allDay": "Toute la journée",
+            "weekday": "Jour de la semaine",
+            "timeSlot": "Créneau horaire",
+            "today": "Aujourd'hui",
+            "previous": "Précédent",
+            "next": "Suivant",
+        },
+    ),
+    settings={"locale": "fr", "firstDayOfWeek": 0, "weekendDays": [0]},
+)
+```
+### Date and time considerations
+When using `datetime.now()`, Python uses the server's date and time, not the user's browser time. The server may be in
+a different timezone, and in some hosting environments the app may restart infrequently, meaning the date is not updated
+until the next restart.
+
+This can cause events to appear on the wrong date or at the wrong time.
+
+If dates need to reflect the user's local time or update automatically, consider generating them in the browser using JavaScript.
+
+
+### Styles API
+
+
+This component supports Styles API. With Styles API, you can customize styles of any inner element. See the Styling and Theming sections of these docs for more information.
+
+
+
+**Schedule selectors**
+
+| Selector | Static selector | Description |
+|----------|----------------|-------------|
+| root | .mantine-Schedule-root | Root element |
+| desktopView | .mantine-Schedule-desktopView | Desktop view container (visible on large screens when layout="responsive") |
+| mobileView | .mantine-Schedule-mobileView | Mobile view container (visible on small screens when layout="responsive") |
+| dayView | .mantine-Schedule-dayView | DayView root element |
+| dayViewInner | .mantine-Schedule-dayViewInner | DayView inner container |
+| dayViewScrollArea | .mantine-Schedule-dayViewScrollArea | DayView scroll area component |
+| dayViewAllDay | .mantine-Schedule-dayViewAllDay | DayView all-day events container |
+| dayViewAllDayEvents | .mantine-Schedule-dayViewAllDayEvents | DayView all-day events wrapper |
+| dayViewSlot | .mantine-Schedule-dayViewSlot | DayView individual time slot |
+| dayViewSlots | .mantine-Schedule-dayViewSlots | DayView slots container |
+| dayViewTimeSlots | .mantine-Schedule-dayViewTimeSlots | DayView time slots container |
+| dayViewSlotLabel | .mantine-Schedule-dayViewSlotLabel | DayView time slot label |
+| dayViewSlotLabels | .mantine-Schedule-dayViewSlotLabels | DayView slot labels container |
+| dayViewBackgroundEvent | .mantine-Schedule-dayViewBackgroundEvent | DayView background event element |
+| dayViewBackgroundEventResizeHandle | .mantine-Schedule-dayViewBackgroundEventResizeHandle | DayView resize handle of an interactive background event |
+| dayViewDragPreview | .mantine-Schedule-dayViewDragPreview | DayView drag preview ghost element |
+| weekView | .mantine-Schedule-weekView | WeekView root element |
+| weekViewRoot | .mantine-Schedule-weekViewRoot | WeekView root container |
+| weekViewHeader | .mantine-Schedule-weekViewHeader | WeekView header row |
+| weekViewInner | .mantine-Schedule-weekViewInner | WeekView inner container |
+| weekViewAllDaySlotsEvents | .mantine-Schedule-weekViewAllDaySlotsEvents | WeekView all-day events container |
+| weekViewAllDaySlots | .mantine-Schedule-weekViewAllDaySlots | WeekView all-day slots container |
+| weekViewAllDaySlotsList | .mantine-Schedule-weekViewAllDaySlotsList | WeekView all-day slots list |
+| weekViewAllDaySlot | .mantine-Schedule-weekViewAllDaySlot | WeekView individual all-day slot |
+| weekViewAllDaySlotsLabel | .mantine-Schedule-weekViewAllDaySlotsLabel | WeekView all-day slots label |
+| weekViewScrollArea | .mantine-Schedule-weekViewScrollArea | WeekView scroll area |
+| weekViewCorner | .mantine-Schedule-weekViewCorner | WeekView top-left corner |
+| weekViewSlotLabels | .mantine-Schedule-weekViewSlotLabels | WeekView slot labels container |
+| weekViewSlotLabel | .mantine-Schedule-weekViewSlotLabel | WeekView individual slot label |
+| weekViewDayLabel | .mantine-Schedule-weekViewDayLabel | WeekView day label |
+| weekViewDayWeekday | .mantine-Schedule-weekViewDayWeekday | WeekView weekday label |
+| weekViewDay | .mantine-Schedule-weekViewDay | WeekView day column |
+| weekViewDayNumber | .mantine-Schedule-weekViewDayNumber | WeekView day number |
+| weekViewDaySlot | .mantine-Schedule-weekViewDaySlot | WeekView individual day slot |
+| weekViewDaySlots | .mantine-Schedule-weekViewDaySlots | WeekView day slots container |
+| weekViewWeekLabel | .mantine-Schedule-weekViewWeekLabel | WeekView week label |
+| weekViewWeekNumber | .mantine-Schedule-weekViewWeekNumber | WeekView week number |
+| weekViewBackgroundEvent | .mantine-Schedule-weekViewBackgroundEvent | WeekView background event element |
+| weekViewDragPreview | .mantine-Schedule-weekViewDragPreview | WeekView drag preview ghost element |
+| monthView | .mantine-Schedule-monthView | MonthView root element |
+| monthViewScrollArea | .mantine-Schedule-monthViewScrollArea | MonthView scroll area wrapper |
+| monthViewInner | .mantine-Schedule-monthViewInner | MonthView inner container |
+| monthViewWeek | .mantine-Schedule-monthViewWeek | MonthView week row |
+| monthViewDay | .mantine-Schedule-monthViewDay | MonthView day cell |
+| monthViewDayLabel | .mantine-Schedule-monthViewDayLabel | MonthView day number label |
+| monthViewWeekNumber | .mantine-Schedule-monthViewWeekNumber | MonthView week number |
+| monthViewWeekday | .mantine-Schedule-monthViewWeekday | MonthView weekday name |
+| monthViewWeekdays | .mantine-Schedule-monthViewWeekdays | MonthView weekdays row |
+| monthViewWeekdaysCorner | .mantine-Schedule-monthViewWeekdaysCorner | MonthView top-left corner |
+| monthViewEvents | .mantine-Schedule-monthViewEvents | MonthView events container |
+| monthViewBackgroundEvent | .mantine-Schedule-monthViewBackgroundEvent | MonthView background event element |
+| yearView | .mantine-Schedule-yearView | YearView root element |
+| yearViewMonths | .mantine-Schedule-yearViewMonths | YearView months container |
+| yearViewMonth | .mantine-Schedule-yearViewMonth | YearView individual month |
+| yearViewWeekday | .mantine-Schedule-yearViewWeekday | YearView weekday name |
+| yearViewDay | .mantine-Schedule-yearViewDay | YearView day cell |
+| yearViewWeek | .mantine-Schedule-yearViewWeek | YearView week row |
+| yearViewWeekNumber | .mantine-Schedule-yearViewWeekNumber | YearView week number |
+| yearViewWeekdays | .mantine-Schedule-yearViewWeekdays | YearView weekdays row |
+| yearViewWeekdaysCorner | .mantine-Schedule-yearViewWeekdaysCorner | YearView top-left corner |
+| yearViewMonthCaption | .mantine-Schedule-yearViewMonthCaption | YearView month caption |
+| yearViewDayIndicators | .mantine-Schedule-yearViewDayIndicators | YearView day indicators container |
+| yearViewDayIndicator | .mantine-Schedule-yearViewDayIndicator | YearView individual day indicator |
+| mobileMonthView | .mantine-Schedule-mobileMonthView | MobileMonthView root element |
+| mobileMonthViewCalendar | .mantine-Schedule-mobileMonthViewCalendar | MobileMonthView calendar grid |
+| mobileMonthViewWeekdays | .mantine-Schedule-mobileMonthViewWeekdays | MobileMonthView weekdays row |
+| mobileMonthViewWeekday | .mantine-Schedule-mobileMonthViewWeekday | MobileMonthView individual weekday |
+| mobileMonthViewWeekdaysCorner | .mantine-Schedule-mobileMonthViewWeekdaysCorner | MobileMonthView weekdays corner (for week numbers) |
+| mobileMonthViewWeek | .mantine-Schedule-mobileMonthViewWeek | MobileMonthView week row |
+| mobileMonthViewWeekNumber | .mantine-Schedule-mobileMonthViewWeekNumber | MobileMonthView week number |
+| mobileMonthViewDay | .mantine-Schedule-mobileMonthViewDay | MobileMonthView day cell |
+| mobileMonthViewDayIndicators | .mantine-Schedule-mobileMonthViewDayIndicators | MobileMonthView day indicators container |
+| mobileMonthViewDayIndicator | .mantine-Schedule-mobileMonthViewDayIndicator | MobileMonthView individual day indicator |
+| mobileMonthViewEventsList | .mantine-Schedule-mobileMonthViewEventsList | MobileMonthView events list container |
+| mobileMonthViewEventsHeader | .mantine-Schedule-mobileMonthViewEventsHeader | MobileMonthView events list header |
+| mobileMonthViewHeader | .mantine-Schedule-mobileMonthViewHeader | MobileMonthView header with back button and label |
+| mobileMonthViewHeaderBackButton | .mantine-Schedule-mobileMonthViewHeaderBackButton | MobileMonthView header back button |
+| mobileMonthViewHeaderLabel | .mantine-Schedule-mobileMonthViewHeaderLabel | MobileMonthView header month/year label |
+| mobileMonthViewEvent | .mantine-Schedule-mobileMonthViewEvent | MobileMonthView event item |
+| mobileMonthViewEventBody | .mantine-Schedule-mobileMonthViewEventBody | MobileMonthView event body button |
+| mobileMonthViewEventTitle | .mantine-Schedule-mobileMonthViewEventTitle | MobileMonthView event title |
+| mobileMonthViewEventTime | .mantine-Schedule-mobileMonthViewEventTime | MobileMonthView event time label |
+| mobileMonthViewEventColor | .mantine-Schedule-mobileMonthViewEventColor | MobileMonthView event color indicator |
+| mobileMonthViewNoEvents | .mantine-Schedule-mobileMonthViewNoEvents | MobileMonthView no events message |
+| header | .mantine-Schedule-header | ScheduleHeader container |
+| headerControl | .mantine-Schedule-headerControl | ScheduleHeader control element |
+| viewSelect | .mantine-Schedule-viewSelect | ViewSelect element |
+| monthYearSelectTarget | .mantine-Schedule-monthYearSelectTarget | MonthYearSelect target button |
+| monthYearSelectDropdown | .mantine-Schedule-monthYearSelectDropdown | MonthYearSelect dropdown |
+| monthYearSelectControl | .mantine-Schedule-monthYearSelectControl | MonthYearSelect control |
+| monthYearSelectList | .mantine-Schedule-monthYearSelectList | MonthYearSelect list |
+| monthYearSelectLabel | .mantine-Schedule-monthYearSelectLabel | MonthYearSelect label |
+| event | .mantine-Schedule-event | ScheduleEvent element |
+| eventInner | .mantine-Schedule-eventInner | ScheduleEvent inner element |
+| eventResizeHandle | .mantine-Schedule-eventResizeHandle | ScheduleEvent resize handle element |
+| moreEventsButton | .mantine-Schedule-moreEventsButton | MoreEvents button |
+| moreEventsList | .mantine-Schedule-moreEventsList | MoreEvents list |
+| moreEventsDropdown | .mantine-Schedule-moreEventsDropdown | MoreEvents dropdown |
+| currentTimeIndicator | .mantine-Schedule-currentTimeIndicator | CurrentTimeIndicator container |
+| currentTimeIndicatorLine | .mantine-Schedule-currentTimeIndicatorLine | CurrentTimeIndicator line |
+| currentTimeIndicatorThumb | .mantine-Schedule-currentTimeIndicatorThumb | CurrentTimeIndicator thumb |
+| currentTimeIndicatorTimeBubble | .mantine-Schedule-currentTimeIndicatorTimeBubble | CurrentTimeIndicator time bubble |
+| agendaView | .mantine-Schedule-agendaView | AgendaView root element, shown when agenda is open |
+| agendaViewHeader | .mantine-Schedule-agendaViewHeader | AgendaView header container |
+| agendaViewHeaderLabel | .mantine-Schedule-agendaViewHeaderLabel | AgendaView date range label |
+| agendaViewBody | .mantine-Schedule-agendaViewBody | AgendaView body container |
+| agendaViewDateGroup | .mantine-Schedule-agendaViewDateGroup | AgendaView date group container |
+| agendaViewDateHeader | .mantine-Schedule-agendaViewDateHeader | AgendaView date header text |
+| agendaViewEvent | .mantine-Schedule-agendaViewEvent | AgendaView event item button |
+| agendaViewEventBody | .mantine-Schedule-agendaViewEventBody | AgendaView event body container |
+| agendaViewEventColor | .mantine-Schedule-agendaViewEventColor | AgendaView event color indicator |
+| agendaViewEventTitle | .mantine-Schedule-agendaViewEventTitle | AgendaView event title text |
+| agendaViewEventTime | .mantine-Schedule-agendaViewEventTime | AgendaView event time label |
+| agendaViewNoEvents | .mantine-Schedule-agendaViewNoEvents | AgendaView no events message |
+
+
+### Keyword Arguments
+#### Schedule
+
+- id (string; optional):
+    Unique ID to identify this component in Dash callbacks.
+
+- aria-* (string; optional):
+    Wild card aria attributes.
+
+- attributes (boolean | number | string | dict | list; optional):
+    Passes attributes to inner elements of a component.  See Styles
+    API docs.
+
+- className (string; optional):
+    Class added to the root element, if applicable.
+
+- classNames (dict; optional):
+    Adds custom CSS class names to inner elements of a component.  See
+    Styles API docs.
+
+- darkHidden (boolean; optional):
+    Determines whether component should be hidden in dark color scheme
+    with `display: none`.
+
+- data-* (string; optional):
+    Wild card data attributes.
+
+- date (string; optional):
+    Date to display.
+
+- dayViewProps (dict; optional):
+    Props passed to the day view.
+
+    `dayViewProps` is a dict with keys:
+
+- eventClickData (boolean | number | string | dict | list; optional):
+    Data for the event most recently clicked.
+
+- events (list of boolean | number | string | dict | lists; optional):
+    Meetings to display in the calendar.
+
+- hiddenFrom (string; optional):
+    Breakpoint above which the component is hidden with `display:
+    none`.
+
+- labels (dict; optional):
+    Labels override for i18n.
+
+    `labels` is a dict with keys:
+
+- layout (a value equal to: 'default', 'responsive'; optional):
+    Layout mode.
+
+- lightHidden (boolean; optional):
+    Determines whether component should be hidden in light color
+    scheme with `display: none`.
+
+- loading_state (dict; optional):
+    Object that holds the loading state object coming from
+    dash-renderer. For use with dash<3.
+
+    `loading_state` is a dict with keys:
+
+- locale (string; optional):
+    Locale for date formatting.
+
+- mobileMonthViewProps (dict; optional):
+    Props passed to the mobile month view.
+
+    `mobileMonthViewProps` is a dict with keys:
+
+- mod (string | dict | list of string | dicts; optional):
+    Element modifiers transformed into `data-` attributes. For
+    example: "xl" or {"data-size": "xl"}. Can also be a list of
+    strings or dicts for multiple modifiers. Falsy values are removed.
+
+- monthViewProps (dict; optional):
+    Props passed to the month view.
+
+    `monthViewProps` is a dict with keys:
+
+- radius (string | number; optional):
+    Border radius.
+
+- recurrenceExpansionLimit (number; optional):
+    Maximum number of generated recurring instances.
+
+- styles (boolean | number | string | dict | list; optional):
+    Adds inline styles directly to inner elements of a component.  See
+    Styles API docs.
+
+- tabIndex (number; optional):
+    tab-index.
+
+- variant (string; optional):
+    variant.
+
+- view (a value equal to: 'day', 'week', 'month', 'year'; optional):
+    Calendar view.
+
+- visibleFrom (string; optional):
+    Breakpoint below which the component is hidden with `display:
+    none`.
+
+- weekViewProps (dict; optional):
+    Props passed to the week view.
+
+    `weekViewProps` is a dict with keys:
+
+- withAgenda (boolean; optional):
+    Whether to display the agenda button.
+
+- yearViewProps (dict; optional):
+    Props passed to the year view.
+
+    `yearViewProps` is a dict with keys:
+
 ## ScrollArea  
 Use the ScrollArea component to customize scrollbars.  
 Category: Miscellaneous  
@@ -44802,6 +47311,262 @@ This component supports Styles API. With Styles API, you can customize styles of
     Pins the vertical scrollbar to a physical side (`left` or `right`)
     regardless of direction. By default, the scrollbar follows the
     inline-end edge (right in LTR, left in RTL).
+
+- visibleFrom (string; optional):
+    Breakpoint below which the component is hidden with `display:
+    none`.
+
+## Scroller  
+Horizontal scroll container with navigation controls  
+Category: Miscellaneous  
+
+### Usage
+
+`Scroller` is a horizontal scroll container that displays navigation controls (chevron buttons)
+when content overflows its container. It supports native scrolling via trackpad, shift + mouse wheel,
+or touch gestures.
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.Scroller(
+    dmc.Group(
+        [
+            dmc.Badge(f"Badge {i + 1}", variant="light", size="lg", flex="none",)
+            for i in range(20)
+        ],
+        gap="xs",
+        wrap="nowrap",
+    ),
+    w=500
+)
+```
+### Mouse drag scrolling
+
+Set `draggable` prop to enable scrolling by clicking and dragging with the mouse.  The default is `True`.
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.Scroller(
+    dmc.Group(
+        [
+            dmc.Badge(f"Badge {i + 1}", variant="light", size="lg", flex="none",)
+            for i in range(20)
+        ],
+        gap="xs",
+        wrap="nowrap",
+    ),
+    w=500,
+    draggable=True
+)
+```
+### Scroll amount
+
+Use the `scrollAmount` prop to control how many pixels the container scrolls when clicking
+the navigation buttons. The default value is `200`.
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.Scroller(
+    dmc.Group(
+        [
+            dmc.Badge(f"Badge {i + 1}", variant="light", size="lg", flex="none",)
+            for i in range(20)
+        ],
+        gap="xs",
+        wrap="nowrap",
+    ),
+    w=500,
+    scrollAmount=400
+)
+```
+### Custom icons
+
+Use `startControlIcon` and `endControlIcon` props to replace default chevron icons
+with custom icons:
+
+```python
+import dash_mantine_components as dmc
+from dash_iconify import DashIconify
+
+component = dmc.Scroller(
+    dmc.Group(
+        [
+            dmc.Badge(
+                f"Badge {i + 1}",
+                variant="light",
+                size="lg",
+                flex="none"
+            )
+            for i in range(20)
+        ],
+        gap="xs",
+        wrap="nowrap",
+    ),
+    w=500,
+    startControlIcon=DashIconify(icon="tabler:arrow-left", width=16),
+    endControlIcon=DashIconify(icon="tabler:arrow-right", width=16),
+)
+```
+### Usage with Tabs
+
+Use `Scroller` inside [Tabs](/components/tabs) to make the tabs list scrollable when there are too many tabs to fit in the available space:
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.Tabs(
+    [
+        dmc.TabsList(
+            dmc.Scroller(
+                [
+                    dmc.TabsTab("First tab", value="tab-1"),
+                    dmc.TabsTab("Second tab", value="tab-2"),
+                    dmc.TabsTab("Third tab", value="tab-3"),
+                    dmc.TabsTab("Fourth tab", value="tab-4"),
+                    dmc.TabsTab("Fifth tab", value="tab-5"),
+                    dmc.TabsTab("Sixth tab", value="tab-6"),
+                    dmc.TabsTab("Seventh tab", value="tab-7"),
+                    dmc.TabsTab("Eighth tab", value="tab-8"),
+                    dmc.TabsTab("Ninth tab", value="tab-9"),
+                    dmc.TabsTab("Tenth tab", value="tab-10"),
+                ]
+            )
+        )
+    ],
+    value="tab-1",
+    w=500
+)
+```
+### Styles API
+
+
+This component supports Styles API. With Styles API, you can customize styles of any inner element. See the Styling and Theming sections of these docs for more information.
+
+
+
+#### Scroller selectors
+
+| Selector | Static selector | Description |
+|----------|----------------|-------------|
+| root | .mantine-Scroller-root | Root element |
+| container | .mantine-Scroller-container | Scrollable container |
+| content | .mantine-Scroller-content | Wraps component children |
+| control | .mantine-Scroller-control | Start and end scroll control buttons |
+| chevron | .mantine-Scroller-chevron | Chevron icon inside controls |
+
+#### Scroller CSS variables
+
+| Selector | Variable | Description |
+|----------|----------|-------------|
+| root | --scroller-control-size | Controls width and chevron size |
+| root | --scroller-background-color | Background color for the control edge gradients |
+
+#### Scroller data attributes
+
+| Selector | Attribute | Condition | Value |
+|----------|-----------|-----------|-------|
+| container | data-draggable | `draggable` prop is set | - |
+| control | data-position | - | "start" or "end" depending on control position |
+| control | data-hidden | Control is hidden because scrolling is not available in that direction | - |
+
+
+
+### Keyword Arguments
+#### Scroller
+
+- children (a list of or a singular dash component, string or number; optional):
+    Content to display.
+
+- id (string; optional):
+    Unique ID to identify this component in Dash callbacks.
+
+- aria-* (string; optional):
+    Wild card aria attributes.
+
+- attributes (boolean | number | string | dict | list; optional):
+    Passes attributes to inner elements of a component.  See Styles
+    API docs.
+
+- className (string; optional):
+    Class added to the root element, if applicable.
+
+- classNames (dict; optional):
+    Adds custom CSS class names to inner elements of a component.  See
+    Styles API docs.
+
+- controlSize (string | number; optional):
+    Size of the control buttons, `60` by default.
+
+- darkHidden (boolean; optional):
+    Determines whether component should be hidden in dark color scheme
+    with `display: none`.
+
+- data-* (string; optional):
+    Wild card data attributes.
+
+- draggable (boolean; optional):
+    Determines whether content can be scrolled by dragging with the
+    mouse, `True` by default.
+
+- edgeGradientColor (string; optional):
+    Background color for the gradient fade on controls,
+    `'var(--mantine-color-body)'` by default.
+
+- endControlIcon (a list of or a singular dash component, string or number; optional):
+    Icon for the end (right) control, a chevron by default.
+
+- endControlProps (dict with strings as keys and values of type boolean | number | string | dict | list; optional):
+    Props passed to the end (right) control button.
+
+- hiddenFrom (string; optional):
+    Breakpoint above which the component is hidden with `display:
+    none`.
+
+- lightHidden (boolean; optional):
+    Determines whether component should be hidden in light color
+    scheme with `display: none`.
+
+- loading_state (dict; optional):
+    Object that holds the loading state object coming from
+    dash-renderer. For use with dash<3.
+
+    `loading_state` is a dict with keys:
+
+- mod (string | dict | list of string | dicts; optional):
+    Element modifiers transformed into `data-` attributes. For
+    example: "xl" or {"data-size": "xl"}. Can also be a list of
+    strings or dicts for multiple modifiers. Falsy values are removed.
+
+- scrollAmount (number; optional):
+    Amount of pixels to scroll when clicking the control buttons,
+    `200` by default.
+
+- showEndControl (boolean; optional):
+    Determines whether the end control should always be visible
+    regardless of scroll position, `False` by default.
+
+- showStartControl (boolean; optional):
+    Determines whether the start control should always be visible
+    regardless of scroll position, `False` by default.
+
+- startControlIcon (a list of or a singular dash component, string or number; optional):
+    Icon for the start (left) control, a chevron by default.
+
+- startControlProps (dict with strings as keys and values of type boolean | number | string | dict | list; optional):
+    Props passed to the start (left) control button.
+
+- styles (boolean | number | string | dict | list; optional):
+    Adds inline styles directly to inner elements of a component.  See
+    Styles API docs.
+
+- tabIndex (number; optional):
+    tab-index.
+
+- variant (string; optional):
+    variant.
 
 - visibleFrom (string; optional):
     Breakpoint below which the component is hidden with `display:
@@ -47379,6 +50144,35 @@ component = dmc.Tabs(
 
 To change placement of `TabsList` in vertical orientation, set `placement` prop in `Tabs`.
 
+### Example with Scroller component
+Use `Scroller` component to make the tabs list scrollable when there are too many tabs to fit in the available space:
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.Tabs(
+    [
+        dmc.TabsList(
+            dmc.Scroller(
+                [
+                    dmc.TabsTab("First tab", value="tab-1"),
+                    dmc.TabsTab("Second tab", value="tab-2"),
+                    dmc.TabsTab("Third tab", value="tab-3"),
+                    dmc.TabsTab("Fourth tab", value="tab-4"),
+                    dmc.TabsTab("Fifth tab", value="tab-5"),
+                    dmc.TabsTab("Sixth tab", value="tab-6"),
+                    dmc.TabsTab("Seventh tab", value="tab-7"),
+                    dmc.TabsTab("Eighth tab", value="tab-8"),
+                    dmc.TabsTab("Ninth tab", value="tab-9"),
+                    dmc.TabsTab("Tenth tab", value="tab-10"),
+                ]
+            )
+        )
+    ],
+    value="tab-1",
+    w=500
+)
+```
 ### Disabled tabs
 
 Set `disabled=True` prop on `TabsTab` component to disable tab. Disabled tab cannot be activated with mouse or keyboard,
@@ -47701,9 +50495,9 @@ Refer to the Mantine Tabs Style API [interactive demo](https://mantine.dev/core/
 
 - keepMountedMode (a value equal to: 'activity', 'display-none'; optional):
     Controls how inactive tabs content is hidden when `keepMounted` is
-    `True`, `'activity'` – hidden with `Activity` component,
-    `'display-none'` – hidden with `display: none` styles
-    @,default,'activity'.
+    `True`, `'activity'` – hidden with React 19 `Activity` component,
+    `'display-none'` – hidden with `display: none`. default
+    'display-none'.
 
 - lightHidden (boolean; optional):
     Determines whether component should be hidden in light color
@@ -49133,6 +51927,12 @@ This component supports Styles API. With Styles API, you can customize styles of
     hidden, `display: none` styles will be added instead, `False` by
     default.
 
+- keepMountedMode (a value equal to: 'activity', 'display-none'; default 'display-none'):
+    Controls how the element is hidden when `keepMounted` is set:
+    `'activity'` – hidden with React 19 `Activity` component,
+    `'display-none'` – hidden with `display: none` default
+    'display-none'.
+
 - lightHidden (boolean; optional):
     Determines whether component should be hidden in light color
     scheme with `display: none`.
@@ -49329,6 +52129,12 @@ This component supports Styles API. With Styles API, you can customize styles of
     hidden, `display: none` styles will be added instead, `False` by
     default.
 
+- keepMountedMode (a value equal to: 'activity', 'display-none'; optional):
+    Controls how the element is hidden when `keepMounted` is set:
+    `'activity'` – hidden with React 19 `Activity` component,
+    `'display-none'` – hidden with `display: none` default
+    'display-none'.
+
 - lightHidden (boolean; optional):
     Determines whether component should be hidden in light color
     scheme with `display: none`.
@@ -49430,6 +52236,809 @@ This component supports Styles API. With Styles API, you can customize styles of
 
 - zIndex (string | number; optional):
     `z-index` CSS property of the root element, `200` by default.
+
+## FloatingWindow  
+Draggable floating area  
+Category: Overlay  
+
+### Usage
+
+`FloatingWindow` creates a draggable element with a fixed position:
+
+```python
+from dash import  Input, Output, State, callback
+import dash_mantine_components as dmc
+
+component = dmc.Box(
+    [
+        dmc.Button("Show floating window", id="fw-toggle"),
+        dmc.FloatingWindow(
+            [
+                dmc.Group(
+                    [
+                        dmc.Text("Usage demo"),
+                        dmc.Button("X", size="sm", variant="subtle", color="gray", id="fw-close"),
+                    ],
+                    justify="space-between",
+                    mb="md",
+                ),
+                dmc.Text(
+                    "This is a floating window. You can drag it around.",
+                    size="sm",
+                ),
+            ],
+            id="floating-window",
+            w=280,
+            p="md",
+            withBorder=True,
+            shadow="xl",
+            style={"cursor": "move"},
+            excludeDragHandleSelector="button",
+            initialPosition={"top": 300, "left": 20},
+            display='none'
+        ),
+    ]
+)
+
+
+@callback(
+    Output("floating-window", "display"),
+    Output("fw-toggle", "children"),
+    Input("fw-toggle", "n_clicks"),
+    Input("fw-close", "n_clicks"),
+    State("floating-window", "display"),
+    prevent_initial_call=True,
+)
+def toggle_window(toggle_clicks, close_clicks, display ):
+    if display=='none':
+        return "block", "Hide floating window"
+    return "none", "Show floating window"
+```
+### Constrain to viewport
+
+Use the `constrainToViewport` prop to restrict element movement to the viewport boundaries.
+Without it, the element can be dragged outside the viewport:
+
+```python
+from dash import  Input, Output, State, callback
+import dash_mantine_components as dmc
+
+component = dmc.Box(
+    [
+        dmc.Button("Show floating window", id="fw-toggle2"),
+        dmc.FloatingWindow(
+            [
+                dmc.Group(
+                    [
+                        dmc.Text("No Constrain demo"),
+                        dmc.Button("X", size="sm", variant="subtle", color="gray", id="fw-close2"),
+                    ],
+                    justify="space-between",
+                    mb="md",
+                ),
+                dmc.Text(
+                     "The floating window is not constrained by the viewport, it can move out of bounds.",
+                    size="sm",
+                ),
+            ],
+            id="floating-window2",
+            w=280,
+            p="md",
+            withBorder=True,
+            shadow="xl",
+            style={"cursor": "move"},
+            excludeDragHandleSelector="button",
+            initialPosition={"top": 300, "left": 20},
+            display='none',
+            constrainToViewport=False
+        ),
+    ]
+)
+
+
+@callback(
+    Output("floating-window2", "display"),
+    Output("fw-toggle2", "children"),
+    Input("fw-toggle2", "n_clicks"),
+    Input("fw-close2", "n_clicks"),
+    State("floating-window2", "display"),
+    prevent_initial_call=True,
+)
+def toggle_window(toggle_clicks, close_clicks, display ):
+    if display=='none':
+        return "block", "Hide floating window"
+    return "none", "Show floating window"
+```
+### Constrain offset
+
+Use the `constrainOffset` prop to set the offset from the viewport edges when constraining the element:
+
+```python
+from dash import  Input, Output, State, callback
+import dash_mantine_components as dmc
+
+component = dmc.Box(
+    [
+        dmc.Button("Show floating window", id="fw-toggle3"),
+        dmc.FloatingWindow(
+            [
+                dmc.Group(
+                    [
+                        dmc.Text("Constrain offset demo"),
+                        dmc.Button("X", size="sm", variant="subtle", color="gray", id="fw-close3"),
+                    ],
+                    justify="space-between",
+                    mb="md",
+                ),
+                dmc.Text(
+                     "This floating window has 30px offset, it cannot move closer that 30px to the edge of the viewport.",
+                    size="sm",
+                ),
+            ],
+            id="floating-window3",
+            w=280,
+            p="md",
+            withBorder=True,
+            shadow="xl",
+            style={"cursor": "move"},
+            excludeDragHandleSelector="button",
+            initialPosition={"top": 300, "left": 20},
+            display='none',
+            constrainToViewport=True,
+            constrainOffset=30
+        ),
+    ]
+)
+
+
+@callback(
+    Output("floating-window3", "display"),
+    Output("fw-toggle3", "children"),
+    Input("fw-toggle3", "n_clicks"),
+    Input("fw-close3", "n_clicks"),
+    State("floating-window3", "display"),
+    prevent_initial_call=True,
+)
+def toggle_window(toggle_clicks, close_clicks, display ):
+
+    if display=='none':
+        return "block", "Hide floating window"
+    return "none", "Show floating window"
+```
+### Drag handle selector
+
+The `dragHandleSelector` prop allows specifying a selector of an element (or a group of elements) that should be used to drag the floating window.
+If not specified, the entire root element is used as a drag target.
+
+The `excludeDragHandleSelector` prop excludes elements within `dragHandleSelector` from the drag event.
+In the following example, the close button is excluded from the drag event:
+
+```python
+from dash import  Input, Output, State, callback
+import dash_mantine_components as dmc
+
+component = dmc.Box(
+    [
+        dmc.Button("Show floating window", id="fw-toggle4"),
+        dmc.FloatingWindow(
+            [
+                dmc.Group(
+                    [
+                        dmc.Text("Drag handle demo", className="drag-handle"),
+                        dmc.Button("X", size="sm", variant="subtle", color="gray", id="fw-close4"),
+                    ],
+                    justify="space-between",
+                    mb="md",
+                    style={"cursor": "move"}
+                ),
+                dmc.Divider(mb="md"),
+                dmc.Text(
+                     "Drag floating window around with drag handle element.",
+                    size="sm",
+                ),
+            ],
+            id="floating-window4",
+            w=280,
+            p="md",
+            withBorder=True,
+            shadow="xl",
+            excludeDragHandleSelector="button",
+            dragHandleSelector=".drag-handle",
+            initialPosition={"top": 300, "left": 20},
+            display='none',
+
+        ),
+    ]
+)
+
+
+@callback(
+    Output("floating-window4", "display"),
+    Output("fw-toggle4", "children"),
+    Input("fw-toggle4", "n_clicks"),
+    Input("fw-close4", "n_clicks"),
+    State("floating-window4", "display"),
+    prevent_initial_call=True,
+)
+def toggle_window(toggle_clicks, close_clicks, display ):
+
+    if display=='none':
+        return "block", "Hide floating window"
+    return "none", "Show floating window"
+```
+### Enabled prop
+
+Use the `enabled` option to enable or disable dragging:
+
+
+```python
+from dash import  Input, Output, State, callback
+import dash_mantine_components as dmc
+
+component = dmc.Box(
+    [
+        dmc.Button("Show floating window", id="fw-toggle5"),
+        dmc.FloatingWindow(
+            [
+                dmc.Group(
+                    [
+                        dmc.Text("Drag enable demo", className="drag-handle"),
+                        dmc.Button("X", size="sm", variant="subtle", color="gray", id="fw-close5"),
+                    ],
+                    justify="space-between",
+                    mb="md",
+                    style={"cursor": "move"}
+                ),
+                dmc.Divider(mb="md"),
+                dmc.Text(
+                     "This window cannot be dragged",
+                    size="sm",
+                ),
+            ],
+            id="floating-window5",
+            w=280,
+            p="md",
+            withBorder=True,
+            shadow="xl",
+            excludeDragHandleSelector="button",
+            dragHandleSelector=".drag-handle",
+            enabled=False,
+            initialPosition={"top": 300, "left": 20},
+            display='none',
+
+        ),
+    ]
+)
+
+
+@callback(
+    Output("floating-window5", "display"),
+    Output("fw-toggle5", "children"),
+    Input("fw-toggle5", "n_clicks"),
+    Input("fw-close5", "n_clicks"),
+    State("floating-window5", "display"),
+    prevent_initial_call=True,
+)
+def toggle_window(toggle_clicks, close_clicks, display ):
+
+    if display=='none':
+        return "block", "Hide floating window"
+    return "none", "Show floating window"
+```
+### Set position
+
+Use `initialPosition` to set the initial position when the window is rendered.
+
+Use the `position` prop to change it in a callback. The window must be mounted and visible when position is
+updated. The window must be mounted and visible when position is updated. This allows the component to measure its
+dimensions and calculate its position correctly relative to the viewport.
+
+The `initialPosition` and the `position` prop  accepts a dictionary with `top`, `left`, `right` and `bottom` properties,
+from which you should only specify two (for example, `top` and `left`, `bottom` and `right`).
+
+```python
+from dash import  Input, Output, State, callback, no_update
+import dash_mantine_components as dmc
+
+component = dmc.Box(
+    [
+        dmc.Button("Show floating window", id="fw-toggle6"),
+        dmc.Button("Set position to bottom right", id="fw-bottom-right6", ml="sm"),
+        dmc.FloatingWindow(
+            [
+                dmc.Group(
+                    [
+                        dmc.Text("Set position demo"),
+                        dmc.Button("X", size="sm", variant="subtle", color="gray", id="fw-close6"),
+                    ],
+                    justify="space-between",
+                    mb="md",
+                ),
+                dmc.Text(
+                    "You can set the position prop in a callback",
+                    size="sm",
+                ),
+            ],
+            id="floating-window6",
+            w=280,
+            p="md",
+            withBorder=True,
+            shadow="xl",
+            style={"cursor": "move"},
+            excludeDragHandleSelector="button",
+            initialPosition={"top": 300, "left": 20},
+            display='none'
+        ),
+    ]
+)
+
+@callback(
+    Output("floating-window6", "position"),
+    Input("fw-bottom-right6", "n_clicks"),
+    State("floating-window6", "display"),
+    prevent_initial_call=True,
+)
+def set_position(n, display ):
+    if display != "block":
+        return no_update
+    return {"bottom": 40, "right": 40}
+
+
+@callback(
+    Output("floating-window6", "display"),
+    Output("fw-toggle6", "children"),
+    Input("fw-toggle6", "n_clicks"),
+    Input("fw-close6", "n_clicks"),
+    State("floating-window6", "display"),
+    prevent_initial_call=True,
+)
+def toggle_window(toggle_clicks, close_clicks, display ):
+    if display=='none':
+        return "block", "Hide floating window"
+    return "none", "Show floating window"
+```
+### FloatingWindowResizeHandle
+
+
+Use `FloatingWindowResizeHandle` component to add a resize handle to the floating window.  
+
+The `dimensions` prop on `FloatingWindow` controls the resize behavior:
+
+* `initialWidth` / `initialHeight` – initial size of the window in px
+* `minWidth` / `minHeight` – minimum size the window can be resized to
+* `maxWidth` / `maxHeight` – maximum size the window can be resized to
+
+The resize handle respects `constrainToViewport` and `constrainOffset` props.
+It can be used with keyboard: arrow keys resize the window in 10px steps,
+`Home` and `End` keys set the minimum and maximum size.
+
+
+
+
+```python
+from dash import  Input, Output, State, callback
+import dash_mantine_components as dmc
+
+component = dmc.Box(
+    [
+        dmc.Button("Show floating window", id="fw-toggle8"),
+        dmc.FloatingWindow(
+            [
+                dmc.Group(
+                    [
+                        dmc.Text("Resize demo"),
+                        dmc.Button("X", size="sm", variant="subtle", color="gray", id="fw-close8"),
+                    ],
+                    justify="space-between",
+                    mb="md",
+                ),
+                dmc.Text(
+                    "Drag the grip icon in the bottom-right corner to resize. "
+                    "Use Arrow keys when the handle is focused: "
+                    "Left/Right for width, Up/Down for height.",
+                    size="sm",
+                ),
+                dmc.FloatingWindowResizeHandle()
+            ],
+            id="floating-window8",
+            w=280,
+            p="md",
+            withBorder=True,
+            shadow="xl",
+            style={"cursor": "move"},
+            excludeDragHandleSelector="button",
+            initialPosition={"top": 300, "left": 20},
+            display='none',
+            constrainOffset=40,
+            dimensions={
+                "initialWidth": 260,
+                "maxWidth": 500,
+                "minWidth": 200,
+                "initialHeight": 260,
+                "maxHeight": 400,
+                "minHeight": 220,
+            },
+        ),
+    ]
+)
+
+@callback(
+    Output("floating-window8", "display"),
+    Output("fw-toggle8", "children"),
+    Input("fw-toggle8", "n_clicks"),
+    Input("fw-close8", "n_clicks"),
+    State("floating-window8", "display"),
+    prevent_initial_call=True,
+)
+def toggle_window(toggle_clicks, close_clicks, display ):
+    if display=='none':
+        return "block", "Hide floating window"
+    return "none", "Show floating window"
+```
+### FloatingWindowResizeHandle defaults
+
+By default, the handle displays a diagonal resize grip (⋰). Use `children` to provide a custom icon or other content.
+
+The handle is positioned in the bottom-right corner of the window and has a default size of 20px by 20px. Its default style is:
+```python
+style= {
+    "position": "absolute",
+    "right": 0,
+    "bottom": 0,
+    "width": 20,
+    "height": 20,
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "cursor": "nwse-resize"
+}
+```
+You can override the default position and size using the corresponding props: `pos`, `right`, `bottom`, `w`, `h`, and `display`.
+
+You can also override any default style or add additional styles using the `style` prop. For example:
+```python
+dmc.FloatingWindowResizeHandle(
+    style={
+        "width": 24,
+        "height": 24,       
+        "backgroundColor": "var(--mantine-color-gray-4)",
+    }
+)
+```
+
+
+### Current Position and Size
+
+`currentPosition` is a read-only prop that reports the window's current position relative to the viewport as a dictionary 
+with `x` (left) and `y` (top) coordinates, in pixels. It is updated after dragging or updating in a callback. Use it with 
+Dash callbacks and persistence to track and restore the window's position.
+
+`currentSize` is a read-only prop that reports the window's current size as a dictionary with `width` and `height` in
+pixels. It is updated after resizing with `FloatingWindowResizeHandle` or the keyboard. Use it with Dash callbacks
+and persistence to track and restore the window's size.
+
+```python
+from dash import  Input, Output, State, callback
+import dash_mantine_components as dmc
+
+component = dmc.Box(
+    [
+        dmc.Button("Show floating window", id="fw-toggle7"),
+        dmc.Text(id="fw-position7"),
+        dmc.FloatingWindow(
+            [
+                dmc.Group(
+                    [
+                        dmc.Text("Current position demo"),
+                        dmc.Button("X", size="sm", variant="subtle", color="gray", id="fw-close7"),
+                    ],
+                    justify="space-between",
+                    mb="md",
+                ),
+                dmc.Text(
+                    "Drag the window to see how the currentPosition prop updates."
+                    "Drag the grip icon in the bottom-right corner to see how the currentSize prop updates. ",
+                    size="sm",
+                ),
+                dmc.FloatingWindowResizeHandle(),
+            ],
+            id="floating-window7",
+            w=280,
+            p="md",
+            withBorder=True,
+            shadow="xl",
+            style={"cursor": "move"},
+            excludeDragHandleSelector="button",
+            initialPosition={"top": 300, "left": 20},
+            display='none',
+            dimensions={
+                "initialWidth": 260,
+                "maxWidth": 500,
+                "minWidth": 230,
+                "initialHeight": 260,
+                "maxHeight": 400,
+                "minHeight": 220,
+            },
+        ),
+    ]
+)
+
+
+@callback(
+    Output("fw-position7", "children"),
+    Input("floating-window7", "currentPosition"),
+    Input("floating-window7", "currentSize"),
+)
+def set_position(p, s ):
+    return f"Current Position: {str(p)}, Current Size: {str(s)}"
+
+
+@callback(
+    Output("floating-window7", "display"),
+    Output("fw-toggle7", "children"),
+    Input("fw-toggle7", "n_clicks"),
+    Input("fw-close7", "n_clicks"),
+    State("floating-window7", "display"),
+    prevent_initial_call=True,
+)
+def toggle_window(toggle_clicks, close_clicks, display ):
+    if display=='none':
+        return "block", "Hide floating window"
+    return "none", "Show floating window"
+```
+### Lock axis
+
+Use the axis prop to restrict window movement to a single axis. Set it to "x" to allow horizontal movement only, or "y" to allow vertical movement only.
+
+```python
+from dash import  Input, Output, State, callback
+import dash_mantine_components as dmc
+
+component = dmc.Box(
+    [
+        dmc.Button("Show floating window", id="fw-toggle9"),
+        dmc.FloatingWindow(
+            [
+                dmc.Group(
+                    [
+                        dmc.Text("Lock axis demo"),
+                        dmc.Button("X", size="sm", variant="subtle", color="gray", id="fw-close9"),
+                    ],
+                    justify="space-between",
+                    mb="md",
+                ),
+                dmc.Text(
+                    "This floating window sets axis=y, so it can be dragged only vertically.",
+                    size="sm",
+                ),
+            ],
+            id="floating-window9",
+            w=280,
+            p="md",
+            withBorder=True,
+            shadow="xl",
+            style={"cursor": "move"},
+            excludeDragHandleSelector="button",
+            initialPosition={"top": 300, "left": 20},
+            display='none',
+            axis="y"
+        ),
+    ]
+)
+
+
+@callback(
+    Output("floating-window9", "display"),
+    Output("fw-toggle9", "children"),
+    Input("fw-toggle9", "n_clicks"),
+    Input("fw-close9", "n_clicks"),
+    State("floating-window9", "display"),
+    prevent_initial_call=True,
+)
+def toggle_window(toggle_clicks, close_clicks, display ):
+    if display=='none':
+        return "block", "Hide floating window"
+    return "none", "Show floating window"
+```
+### Styles API
+
+
+This component supports Styles API. With Styles API, you can customize styles of any inner element. See the Styling and Theming sections of these docs for more information.
+
+
+#### FloatingWindow selectors
+
+| Selector | Static selector | Description |
+|----------|----------------|-------------|
+| root | .mantine-FloatingWindow-root | Root element |
+
+#### FloatingWindow data attributes
+
+| Selector | Attribute | Condition | Value |
+|----------|-----------|-----------|-------|
+| root | data-dragging | Window is being dragged | - |
+
+### Keyword Arguments
+#### FloatingWindow
+
+- children (a list of or a singular dash component, string or number; optional):
+    Window content, including an optional FloatingWindowResizeHandle.
+
+- id (string; optional):
+    Unique ID to identify this component in Dash callbacks.
+
+- aria-* (string; optional):
+    Wild card aria attributes.
+
+- attributes (boolean | number | string | dict | list; optional):
+    Passes attributes to inner elements of a component.  See Styles
+    API docs.
+
+- axis (a value equal to: 'x', 'y'; optional):
+    If set, restricts movement to the specified axis.
+
+- className (string; optional):
+    Class added to the root element, if applicable.
+
+- classNames (dict; optional):
+    Adds custom CSS class names to inner elements of a component.  See
+    Styles API docs.
+
+- constrainOffset (number; optional):
+    The offset from the viewport edges when constraining the element.
+    Requires `constrainToViewport: True`.
+
+- constrainToViewport (boolean; optional):
+    If `True`, the element can only move within the current viewport
+    boundaries.
+
+- currentPosition (dict; optional):
+    Actual viewport position in pixels. Updated after dragging and
+    programmatic position changes.
+
+    `currentPosition` is a dict with keys:
+
+- currentSize (dict; optional):
+    Actual window size in pixels. Updated after pointer resizing and
+    immediately for keyboard resizing.
+
+    `currentSize` is a dict with keys:
+
+- darkHidden (boolean; optional):
+    Determines whether component should be hidden in dark color scheme
+    with `display: none`.
+
+- data-* (string; optional):
+    Wild card data attributes.
+
+- dimensions (dict; optional):
+    Resize configuration in pixels. Add FloatingWindowResizeHandle to
+    enable resizing.
+
+    `dimensions` is a dict with keys:
+
+- dragHandleSelector (string; optional):
+    Selector of an element that should be used to drag floating
+    window. If not specified, the entire root element is used as a
+    drag target.
+
+- enabled (boolean; optional):
+    If `False`, the element can not be dragged.
+
+- excludeDragHandleSelector (string; optional):
+    Selector of an element within `dragHandleSelector` that should be
+    excluded from the drag event.
+
+- hiddenFrom (string; optional):
+    Breakpoint above which the component is hidden with `display:
+    none`.
+
+- initialPosition (dict; optional):
+    Initial position. If not set, calculated from element styles.
+
+    `initialPosition` is a dict with keys:
+
+- lightHidden (boolean; optional):
+    Determines whether component should be hidden in light color
+    scheme with `display: none`.
+
+- loading_state (dict; optional):
+    Object that holds the loading state object coming from
+    dash-renderer. For use with dash<3.
+
+    `loading_state` is a dict with keys:
+
+- mod (string | dict | list of string | dicts; optional):
+    Element modifiers transformed into `data-` attributes. For
+    example: "xl" or {"data-size": "xl"}. Can also be a list of
+    strings or dicts for multiple modifiers. Falsy values are removed.
+
+- portalProps (dict; optional):
+    Props passed to Portal, such as target and reuseTargetNode.
+
+    `portalProps` is a dict with keys:
+
+- position (dict; optional):
+    Move the window programmatically. Specify one horizontal and one
+    vertical edge in pixels.
+
+    `position` is a dict with keys:
+
+- radius (number; optional):
+    Key of `theme.radius` or any valid CSS value to set border-radius,
+    numbers are converted to rem @,default,theme.defaultRadius.
+
+- shadow (optional):
+    Key of `theme.shadows` or any valid CSS value to set `box-shadow`.
+
+- styles (boolean | number | string | dict | list; optional):
+    Adds inline styles directly to inner elements of a component.  See
+    Styles API docs.
+
+- tabIndex (number; optional):
+    tab-index.
+
+- variant (string; optional):
+    variant.
+
+- visibleFrom (string; optional):
+    Breakpoint below which the component is hidden with `display:
+    none`.
+
+- withBorder (boolean; optional):
+    Adds border to the root element.
+
+- withinPortal (boolean; optional):
+    Render inside a portal, True by default.
+
+- zIndex (string | number; optional):
+    Window z-index, 400 by default.
+#### FloatingWindowResizeHandle
+- children (a list of or a singular dash component, string or number; optional):
+    Handle content, such as an icon or text. Defaults to a resize
+    indicator.
+
+- id (string; optional):
+    Unique ID to identify this component in Dash callbacks.
+
+- aria-* (string; optional):
+    Wild card aria attributes.
+
+- className (string; optional):
+    Class added to the root element, if applicable.
+
+- darkHidden (boolean; optional):
+    Determines whether component should be hidden in dark color scheme
+    with `display: none`.
+
+- data-* (string; optional):
+    Wild card data attributes.
+
+- hiddenFrom (string; optional):
+    Breakpoint above which the component is hidden with `display:
+    none`.
+
+- lightHidden (boolean; optional):
+    Determines whether component should be hidden in light color
+    scheme with `display: none`.
+
+- loading_state (dict; optional):
+    Object that holds the loading state object coming from
+    dash-renderer. For use with dash<3.
+
+    `loading_state` is a dict with keys:
+
+- mod (string | dict | list of string | dicts; optional):
+    Element modifiers transformed into `data-` attributes. For
+    example: "xl" or {"data-size": "xl"}. Can also be a list of
+    strings or dicts for multiple modifiers. Falsy values are removed.
+
+- tabIndex (number; optional):
+    tab-index.
+
+- visibleFrom (string; optional):
+    Breakpoint below which the component is hidden with `display:
+    none`.
 
 ## HoverCard  
 Use HoverCard component to show more information in a popover.  
@@ -49803,6 +53412,12 @@ This component supports Styles API. With Styles API, you can customize styles of
 - keepMounted (boolean; optional):
     If set dropdown will not be unmounted from the DOM when it is
     hidden, `display: none` styles will be added instead.
+
+- keepMountedMode (a value equal to: 'activity', 'display-none'; optional):
+    Controls how the element is hidden when `keepMounted` is set:
+    `'activity'` – hidden with React 19 `Activity` component,
+    `'display-none'` – hidden with `display: none` default
+    'display-none'.
 
 - loading_state (dict; optional):
     Object that holds the loading state object coming from
@@ -50294,6 +53909,12 @@ This component supports Styles API. With Styles API, you can customize styles of
 - keepMounted (boolean; optional):
     If set dropdown will not be unmounted from the DOM when it is
     hidden, `display: none` styles will be added instead.
+
+- keepMountedMode (a value equal to: 'activity', 'display-none'; optional):
+    Controls how the element is hidden when `keepMounted` is set:
+    `'activity'` – hidden with React 19 `Activity` component,
+    `'display-none'` – hidden with `display: none` default
+    'display-none'.
 
 - loop (boolean; optional):
     Determines whether arrow key presses should loop though items
@@ -50971,6 +54592,12 @@ This component supports Styles API. With Styles API, you can customize styles of
     hidden, `display: none` styles will be added instead, `False` by
     default.
 
+- keepMountedMode (a value equal to: 'activity', 'display-none'; default 'display-none'):
+    Controls how the element is hidden when `keepMounted` is set:
+    `'activity'` – hidden with React 19 `Activity` component,
+    `'display-none'` – hidden with `display: none` default
+    'display-none'.
+
 - lightHidden (boolean; optional):
     Determines whether component should be hidden in light color
     scheme with `display: none`.
@@ -51174,6 +54801,12 @@ This component supports Styles API. With Styles API, you can customize styles of
     If set modal/drawer will not be unmounted from the DOM when it is
     hidden, `display: none` styles will be added instead, `False` by
     default.
+
+- keepMountedMode (a value equal to: 'activity', 'display-none'; optional):
+    Controls how the element is hidden when `keepMounted` is set:
+    `'activity'` – hidden with React 19 `Activity` component,
+    `'display-none'` – hidden with `display: none` default
+    'display-none'.
 
 - lightHidden (boolean; optional):
     Determines whether component should be hidden in light color
@@ -51847,6 +55480,12 @@ This component supports Styles API. With Styles API, you can customize styles of
 - keepMounted (boolean; optional):
     If set dropdown will not be unmounted from the DOM when it is
     hidden, `display: none` styles will be added instead.
+
+- keepMountedMode (a value equal to: 'activity', 'display-none'; default 'display-none'):
+    Controls how the element is hidden when `keepMounted` is set:
+    `'activity'` – hidden with React 19 `Activity` component,
+    `'display-none'` – hidden with `display: none` default
+    'display-none'.
 
 - loading_state (dict; optional):
     Object that holds the loading state object coming from
@@ -52728,6 +56367,18 @@ New `fontWeights` property was added to the [theme object](https://www.dash-mant
 
 ```Python
 dmc.MantineProvider(theme={"fontWeights": {"medium": 500}})
+```
+
+#### HoverCard touch behavior and accessibility improvements
+
+* HoverCard now opens on keyboard focus, closes with `Escape` or a press outside, and is announced by screen readers. New `events`, `interactive`, `role` and `returnFocus` props, and `onDismiss` callback.
+* HoverCard no longer opens with a tap on touch devices. To restore the previous behavior:
+
+```python
+dmc.HoverCard(
+    events={"focus": False, "touch": True},
+    closeOnEscape=False,
+)
 ```
 
 #### v3 Other changes
@@ -56358,7 +60009,6 @@ component = dmc.Card(
             inheritPadding=True,
             px="xs",
             withBorder=True,
-             **{"data-orientation": "horizontal"}
         ),
         dmc.CardSection(
             [
@@ -56375,7 +60025,6 @@ component = dmc.Card(
             inheritPadding=True,
             px="md",
             withBorder=True,
-            **{"data-orientation": "horizontal"}
         ),
     ],
     padding="sm",
@@ -57940,6 +61589,60 @@ This can improve performance when rendering large lists with identical responsiv
 - The `light` variant now uses opaque colors to improve contrast.
 - The `mod` prop converts camelCase keys to kebab-case for data attributes.
 - The default medium font weight changed from 500 to 600. See the `fontWeights` theme property above to customize it.
+
+## Version 3.1.0  
+Release announcement for Dash Mantine Components v3.1.0  
+Category: Releases  
+
+XXX XX, 2026  
+
+Based on Mantine 9.x.x
+
+See the full [Changelog](https://github.com/snehilvj/dash-mantine-components/releases/tag/3.1.0)  
+
+
+### RollingNumber component
+
+New [RollingNumber](/components/rolling-number) component animates value changes with rolling digit transitions. Each
+digit independently rolls to its new position when the value changes:
+
+
+```python
+from dash import callback, Input, Output, State, ctx
+import random
+import dash_mantine_components as dmc
+
+component = dmc.Stack(
+    [
+        dmc.RollingNumber(id="rolling-number", value=1234, fz="36px"),
+        dmc.Group(
+            [
+                dmc.Button("Increment", id="rn-increment"),
+                dmc.Button("Decrement", id="rn-decrement"),
+                dmc.Button("Random", id="rn-random"),
+            ],
+            mt="md",
+        ),
+    ]
+)
+
+
+@callback(
+    Output("rolling-number", "value"),
+    Input("rn-increment", "n_clicks"),
+    Input("rn-decrement", "n_clicks"),
+    Input("rn-random", "n_clicks"),
+    State("rolling-number", "value"),
+    prevent_initial_call=True,
+)
+def update_value(increment, decrement, random_click, value):
+    print("value *********", value)
+    if ctx.triggered_id == "rn-increment":
+        return value + 1
+    if ctx.triggered_id == "rn-decrement":
+        return value - 1
+    return random.randint(1000, 9999)
+```
 
 ## CSS Variables  
 How to use CSS variables with Dash Mantine Components.  
