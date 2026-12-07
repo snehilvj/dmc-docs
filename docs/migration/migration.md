@@ -125,7 +125,8 @@ dmc.MantineProvider(theme={"fontWeights": {"medium": 500}})
 
 #### HoverCard touch behavior and accessibility improvements
 
-* HoverCard now opens on keyboard focus, closes with `Escape` or a press outside, and is announced by screen readers. New `events`, `interactive`, `role` and `returnFocus` props, and `onDismiss` callback.
+* HoverCard now opens on keyboard focus, closes with `Escape` or a press outside, and is announced by screen readers.
+* New `events`, `interactive`, `role` and `returnFocus` props.
 * HoverCard no longer opens with a tap on touch devices. To restore the previous behavior:
 
 ```python
@@ -134,6 +135,14 @@ dmc.HoverCard(
     closeOnEscape=False,
 )
 ```
+
+####  React 19 compatibility with third-party Dash components
+Some third-party Dash components may not work correctly when rendered inside Mantine components that use 
+React 19's `Activity` mechanism to manage hidden content. Symptoms can include components reverting to a loading state,
+callback outputs no longer updating, or stale content appearing when switching tabs or reopening collapsed panels.
+
+To avoid these issues, use `keepMounted=True` and `keepMountedMode="display-none"` on the containing Mantine component.
+Both are defaults in DMC 3.1 and later. This keeps children mounted and hides them using CSS instead of React's `Activity` mechanism.
 
 #### v3 Other changes
 
