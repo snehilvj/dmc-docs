@@ -9,6 +9,7 @@ component = dmc.Group(
         ),
         dmc.Toggle(
             DashIconify(icon="tabler:italic", height=18),
+            active=True,
             **{"aria-label": "Italic"},
         ),
         dmc.Toggle(
