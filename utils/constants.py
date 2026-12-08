@@ -1,9 +1,9 @@
 import json
 import os
 
-DMC_VERSION = "3.0.0"
+DMC_VERSION = "3.1.0"
 MANTINE_VERSION = "9.7.4"
-LATEST_RELEASE_ENDPOINT = "/release-3-0-0"
+LATEST_RELEASE_ENDPOINT = "/release-3-1-0"
 
 
 PAGE_TITLE_SUFFIX = " | Dash Mantine Components"

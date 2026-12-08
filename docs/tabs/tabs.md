@@ -102,6 +102,11 @@ To change placement of `TabsList` in vertical orientation, set `placement` prop 
 .. exec::docs.tabs.vertical
     :code: false
 
+### Example with Scroller component
+Use `Scroller` component to make the tabs list scrollable when there are too many tabs to fit in the available space:
+
+.. exec::docs.scroller.tabs_example
+
 ### Disabled tabs
 
 Set `disabled=True` prop on `TabsTab` component to disable tab. Disabled tab cannot be activated with mouse or keyboard,
