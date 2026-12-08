@@ -4,7 +4,7 @@
 > Dash Mantine Components (DMC) is a component library for building modern web applications with [Dash](https://dash.plotly.com/).  
 > It provides a wide range of accessible, themeable, and performant UI components built on top of the [Mantine](https://v8.mantine.dev/) React library.
 >
-> This documentation applies to **DMC 3.0.0**, which wraps **Mantine 9.7.4**.  
+> This documentation applies to **DMC 3.1.0**, which wraps **Mantine 9.7.4**.  
 > For additional details about underlying component behavior and styling, refer to the Mantine documentation: https://v8.mantine.dev/
 > All relative links in this file should be resolved against https://www.dash-mantine-components.com
 >
@@ -2186,6 +2186,7 @@ component = dmc.Group(
         ),
         dmc.Toggle(
             DashIconify(icon="tabler:italic", height=18),
+            active=True,
             **{"aria-label": "Italic"},
         ),
         dmc.Toggle(
@@ -21947,7 +21948,6 @@ component = dmc.Stack(
     prevent_initial_call=True,
 )
 def update_value(increment, decrement, random_click, value):
-    print("value *********", value)
     if ctx.triggered_id == "rn-increment":
         return value + 1
     if ctx.triggered_id == "rn-decrement":
@@ -26335,6 +26335,419 @@ component = dmc.DatesProvider(
 - settings (dict; required)
 
     `settings` is a dict with keys:
+
+## InlineDateTimePicker  
+Inline date and time picker with range support  
+Category: Date Pickers  
+
+### DatePicker props
+`DateTimePicker` supports most of the `DatePicker` props, read through [DatePicker](/components/datepicker) documentation to learn about all component features that are not listed on this page.
+
+### Simple Example
+
+
+`InlineDateTimePicker` renders a calendar with a time picker inline, without a dropdown.
+It combines [DatePicker](/components/datepicker) and [TimePicker](/components/timepicker)
+
+```python
+import dash_mantine_components as dmc
+from dash import Input, Output,  callback
+
+
+component = dmc.Box(
+    [
+        dmc.InlineDateTimePicker(
+            id="inline-datetime-picker",
+            w=250,
+        ),
+        dmc.Text(id="selected-inline-datetime"),
+    ]
+)
+
+
+@callback(Output("selected-inline-datetime", "children"), Input("inline-datetime-picker", "value"))
+def update_output(d):
+    return f"You have selected {d}"
+```
+### With Seconds
+Set `withSeconds` prop to display seconds input in the time picker:
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.InlineDateTimePicker(withSeconds=True, w=250)
+```
+### Range
+Set `type="range"` to allow selecting a date and time range. In range mode, two time inputs are rendered for start and
+end times, and a range summary is displayed below:
+
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.InlineDateTimePicker(
+    type="range",
+    w=250
+)
+```
+### Value format
+
+Use `valueFormat` prop to change [dayjs format](https://day.js.org/docs/en/display/format) of value label.
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.InlineDateTimePicker(
+    valueFormat="DD MMM YYYY hh:mm A",
+    type="range",
+    w="300"
+)
+```
+### n_submit prop
+
+Use `n_submit` to trigger a callback when the user clicks the built-in checkmark button to confirm their date and time selection.
+
+```python
+import dash_mantine_components as dmc
+from dash import Input, Output, State, callback
+
+
+component = dmc.Box(
+    [
+        dmc.InlineDateTimePicker(
+            id="inline-datetime-picker-submit",
+            w=250,
+        ),
+        dmc.Text(id="selected-inline-datetime-submit"),
+    ]
+)
+
+
+@callback(
+    Output("selected-inline-datetime-submit", "children"),
+    Input("inline-datetime-picker-submit", "n_submit"),
+    State("inline-datetime-picker-submit", "value")
+)
+def update_output(n, value):
+    return f"You have selected {value}"
+```
+### debounce prop
+
+Use `debounce` to specify the number of milliseconds to wait after the last change before triggering a callback.
+
+
+```python
+import dash_mantine_components as dmc
+from dash import Input, Output,  callback
+
+
+component = dmc.Box(
+    [
+        dmc.InlineDateTimePicker(
+            id="inline-datetime-picker-debounce",
+            w=250,
+            debounce=2000
+        ),
+        dmc.Text(id="selected-inline-datetime-debounce"),
+    ]
+)
+
+
+@callback(
+    Output("selected-inline-datetime-debounce", "children"),
+    Input("inline-datetime-picker-debounce", "value")
+)
+def update_output(value):
+    return f"You have selected {value}"
+```
+### Styles API
+
+
+This component supports Styles API. With Styles API, you can customize styles of any inner element. See the Styling and Theming sections of these docs for more information.
+
+
+#### InlineDateTimePicker selectors
+
+| Selector | Static selector | Description |
+|----------|----------------|-------------|
+| calendarHeader | .mantine-InlineDateTimePicker-calendarHeader | Calendar header root element |
+| calendarHeaderControl | .mantine-InlineDateTimePicker-calendarHeaderControl | Previous/next calendar header controls |
+| calendarHeaderControlIcon | .mantine-InlineDateTimePicker-calendarHeaderControlIcon | Icon of previous/next calendar header controls |
+| calendarHeaderLevel | .mantine-InlineDateTimePicker-calendarHeaderLevel | Level control (changes levels when clicked, month -> year -> decade) |
+| levelsGroup | .mantine-InlineDateTimePicker-levelsGroup | Group of months levels |
+| yearsList | .mantine-InlineDateTimePicker-yearsList | Years list table element |
+| yearsListRow | .mantine-InlineDateTimePicker-yearsListRow | Years list row element |
+| yearsListCell | .mantine-InlineDateTimePicker-yearsListCell | Years list cell element |
+| yearsListControl | .mantine-InlineDateTimePicker-yearsListControl | Button used to pick months and years |
+| monthsList | .mantine-InlineDateTimePicker-monthsList | Months list table element |
+| monthsListRow | .mantine-InlineDateTimePicker-monthsListRow | Months list row element |
+| monthsListCell | .mantine-InlineDateTimePicker-monthsListCell | Months list cell element |
+| monthsListControl | .mantine-InlineDateTimePicker-monthsListControl | Button used to pick months and years |
+| monthThead | .mantine-InlineDateTimePicker-monthThead | thead element of month table |
+| monthRow | .mantine-InlineDateTimePicker-monthRow | tr element of month table |
+| monthTbody | .mantine-InlineDateTimePicker-monthTbody | tbody element of month table |
+| monthCell | .mantine-InlineDateTimePicker-monthCell | td element of month table |
+| month | .mantine-InlineDateTimePicker-month | Month table element |
+| weekdaysRow | .mantine-InlineDateTimePicker-weekdaysRow | Weekdays tr element |
+| weekday | .mantine-InlineDateTimePicker-weekday | Weekday th element |
+| day | .mantine-InlineDateTimePicker-day | Month day control |
+| weekNumber | .mantine-InlineDateTimePicker-weekNumber | Week number td element |
+| weekControl | .mantine-InlineDateTimePicker-weekControl | Week control button inside week number cell, rendered only in WeekPicker |
+| datePickerRoot | .mantine-InlineDateTimePicker-datePickerRoot | Date picker root element, contains calendar and presets |
+| presetsList | .mantine-InlineDateTimePicker-presetsList | Presets wrapper element |
+| presetButton | .mantine-InlineDateTimePicker-presetButton | Preset button |
+| root | .mantine-InlineDateTimePicker-root | Root element |
+| timeWrapper | .mantine-InlineDateTimePicker-timeWrapper | Wrapper around time input and submit button |
+| timeInput | .mantine-InlineDateTimePicker-timeInput | TimeInput |
+| submitButton | .mantine-InlineDateTimePicker-submitButton | Submit button |
+| rangeTimeWrapper | .mantine-InlineDateTimePicker-rangeTimeWrapper | Wrapper around two time inputs and submit button in range mode |
+| rangeTimeInput | .mantine-InlineDateTimePicker-rangeTimeInput | Time input in range mode |
+| rangeInfo | .mantine-InlineDateTimePicker-rangeInfo | Range dates preview in range mode |
+
+
+
+### Keyword Arguments
+#### InlineDateTimePicker
+
+- id (string; optional):
+    Unique ID to identify this component in Dash callbacks.
+
+- aria-* (string; optional):
+    Wild card aria attributes.
+
+- ariaLabels (dict; optional):
+    aria-label attributes for controls on different levels.
+
+    `ariaLabels` is a dict with keys:
+
+- attributes (boolean | number | string | dict | list; optional):
+    Passes attributes to inner elements of a component.  See Styles
+    API docs.
+
+- className (string; optional):
+    Class added to the root element, if applicable.
+
+- classNames (dict; optional):
+    Adds custom CSS class names to inner elements of a component.  See
+    Styles API docs.
+
+- columnsToScroll (number; optional):
+    Number of columns to scroll when user clicks next/prev buttons,
+    defaults to numberOfColumns.
+
+- darkHidden (boolean; optional):
+    Determines whether component should be hidden in dark color scheme
+    with `display: none`.
+
+- data-* (string; optional):
+    Wild card data attributes.
+
+- debounce (number; default 0):
+    Debounce time in ms.
+
+- decadeLabelFormat (string; optional):
+    dayjs label format to display decade label or a function that
+    returns decade label based on date value, defaults to "YYYY".
+
+- defaultDate (string; optional):
+    Initial displayed date.
+
+- disabledDates (boolean | number | string | dict | list; optional):
+    Specifies days that should be disabled.  Either a list of dates or
+    a function. See
+    https://www.dash-mantine-components.com/functions-as-props.
+
+- firstDayOfWeek (a value equal to: 0, 1, 2, 3, 4, 5, 6; optional):
+    number 0-6, 0 – Sunday, 6 – Saturday, defaults to 1 – Monday.
+
+- fullWidth (boolean; optional):
+    Determines whether the calendar should take the full width of its
+    container default False.
+
+- getDayProps (boolean | number | string | dict | list; optional):
+    A function that passes props down Day component  based on date.
+    (See https://www.dash-mantine-components.com/functions-as-props).
+
+- getMonthControlProps (boolean | number | string | dict | list; optional):
+    A function that passes props down month picker control based on
+    date. (See
+    https://www.dash-mantine-components.com/functions-as-props).
+
+- getYearControlProps (boolean | number | string | dict | list; optional):
+    A function that passes props down to year picker control based on
+    date. (See
+    https://www.dash-mantine-components.com/functions-as-props).
+
+- hasNextLevel (boolean; optional):
+    Determines whether next level button should be enabled, defaults
+    to True.
+
+- headerControlsOrder (list of a value equal to: 'level', 'next', 'previous's; optional):
+    Controls order, `['previous', 'level', 'next']`` by default.
+
+- hiddenFrom (string; optional):
+    Breakpoint above which the component is hidden with `display:
+    none`.
+
+- hideOutsideDates (boolean; optional):
+    Determines whether outside dates should be hidden, defaults to
+    False.
+
+- hideWeekdays (boolean; optional):
+    Determines whether weekdays row should be hidden, defaults to
+    False.
+
+- highlightToday (boolean; optional):
+    Determines whether today should be highlighted with a border,
+    False by default.
+
+- level (a value equal to: 'month', 'year', 'decade'; optional):
+    Current level displayed to the user (decade, year, month), used
+    for controlled component.
+
+- lightHidden (boolean; optional):
+    Determines whether component should be hidden in light color
+    scheme with `display: none`.
+
+- loading_state (dict; optional):
+    Object that holds the loading state object coming from
+    dash-renderer. For use with dash<3.
+
+    `loading_state` is a dict with keys:
+
+- maxDate (string; optional):
+    Maximum possible date.
+
+- minDate (string; optional):
+    Minimum possible date.
+
+- mod (string | dict | list of string | dicts; optional):
+    Element modifiers transformed into `data-` attributes. For
+    example: "xl" or {"data-size": "xl"}. Can also be a list of
+    strings or dicts for multiple modifiers. Falsy values are removed.
+
+- monthLabelFormat (string; optional):
+    dayjs label format to display month label or a function that
+    returns month label based on month value, defaults to "MMMM
+    YYYY".
+
+- monthsListFormat (string; optional):
+    dayjs format for months list.
+
+- n_submit (number; default 0):
+    An integer that represents the number of times that this element
+    has been submitted.
+
+- nextIcon (a list of or a singular dash component, string or number; optional):
+    Change next icon.
+
+- nextLabel (string; optional):
+    aria-label for next button.
+
+- numberOfColumns (number; optional):
+    Number of columns to render next to each other.
+
+- persisted_props (list of strings; optional):
+    Properties whose user interactions will persist after refreshing
+    the component or the page. Since only `value` is allowed this prop
+    can normally be ignored.
+
+- persistence (string | number | boolean; optional):
+    Used to allow user interactions in this component to be persisted
+    when the component - or the page - is refreshed. If `persisted` is
+    truthy and hasn't changed from its previous value, a `value` that
+    the user has changed while using the app will keep that change, as
+    long as the new `value` also matches what was given originally.
+    Used in conjunction with `persistence_type`. Note:  The component
+    must have an `id` for persistence to work.
+
+- persistence_type (a value equal to: 'local', 'session', 'memory'; optional):
+    Where persisted user changes will be stored: memory: only kept in
+    memory, reset on page refresh. local: window.localStorage, data is
+    kept after the browser quit. session: window.sessionStorage, data
+    is cleared once the browser quit.
+
+- presets (list of dicts; optional):
+    Predefined values to pick from.
+
+    `presets` is a list of dicts with keys:
+
+- previousIcon (a list of or a singular dash component, string or number; optional):
+    Change previous icon.
+
+- previousLabel (string; optional):
+    aria-label for previous button.
+
+- renderDay (boolean | number | string | dict | list; optional):
+    A function that controls day value rendering. (See
+    https://www.dash-mantine-components.com/functions-as-props).
+
+- size (a value equal to: 'xs', 'sm', 'md', 'lg', 'xl'; optional):
+    Component size.
+
+- styles (boolean | number | string | dict | list; optional):
+    Adds inline styles directly to inner elements of a component.  See
+    Styles API docs.
+
+- submitButtonProps (boolean | number | string | dict | list; optional):
+    Props passed down to the submit button.
+
+- tabIndex (number; optional):
+    tab-index.
+
+- timePickerProps (dict; optional):
+    Props passed the TimePicker component.
+
+- type (a value equal to: 'default', 'range'; optional):
+    Picker type: range or default default 'default'.
+
+- value (string; optional):
+    Controlled component value.
+
+- valueFormat (string | dict; optional):
+    Dayjs format to display input value, "DD/MM/YYYY HH:mm" by
+    default or function.
+
+- variant (string; optional):
+    variant.
+
+- visibleFrom (string; optional):
+    Breakpoint below which the component is hidden with `display:
+    none`.
+
+- weekdayFormat (string; optional):
+    dayjs format for weekdays names, defaults to "dd".
+
+- weekendDays (list of a value equal to: 0, 1, 2, 3, 4, 5, 6s; optional):
+    Indices of weekend days, 0-6, where 0 is Sunday and 6 is Saturday,
+    defaults to value defined in DatesProvider.
+
+- withCellSpacing (boolean; optional):
+    Determines whether controls should be separated by spacing, True
+    by default.
+
+- withNativeLevelSelect (boolean; optional):
+    Determines whether level select controls should be rendered as
+    native `<select>` elements default False.
+
+- withSeconds (boolean; optional):
+    Determines whether seconds input should be rendered.
+
+- withWeekNumbers (boolean; optional):
+    Determines whether week numbers should be displayed, False by
+    default.
+
+- yearLabelFormat (string; optional):
+    dayjs label format to display year label or a function that
+    returns year label based on year value, defaults to "YYYY".
+
+- yearsListFormat (string; optional):
+    dayjs format for years list, `'YYYY'` by default.
+
+- yearsSelectRange (list of 2 elements: [number, number]; optional):
+    Year range for native level select, tuple of `[startYear,
+    endYear]`. Defaults to `[currentYear - 100, currentYear + 50]` or
+    values derived from `minDate`/`maxDate` if set.
 
 ## MiniCalendar  
 Compact calendar to display a small number of days in a row  
@@ -35365,9 +35778,6 @@ This component supports Styles API. With Styles API, you can customize styles of
 - rightSectionWidth (string | number; optional):
     Right section width, used to set `width` of the section and input
     `padding-right`, by default equals to the input height.
-
-- separate (boolean; optional):
-    When `True`, raw and display values are decoupled.
 
 - showMaskOnFocus (boolean; optional):
     Show mask placeholder on focus, `True` by default.
@@ -46395,7 +46805,7 @@ from .data import events
 
 
 component = dmc.Box([
-    dmc.Schedule(events=events, id="schedule-clickdata"),
+    dmc.Schedule(events=events, id="schedule-clickdata", view="month"),
     dmc.Modal(
         id="event-modal",
         title="Event details",
@@ -46417,7 +46827,6 @@ component = dmc.Box([
 def show_event(event):
     if not event:
         return False, "{}"
-
     return True, json.dumps(event, indent=2, default=str)
 ```
 ### View-specific props
@@ -52632,11 +53041,12 @@ component = dmc.Box(
                     justify="space-between",
                     mb="md",
                 ),
+                dmc.Text("This is a floating window. You can drag it around.", fz="sm"),
                 dmc.Text(
                     "Drag the grip icon in the bottom-right corner to resize. "
                     "Use Arrow keys when the handle is focused: "
                     "Left/Right for width, Up/Down for height.",
-                    size="sm",
+                    fz="sm",
                 ),
                 dmc.FloatingWindowResizeHandle()
             ],
@@ -52651,12 +53061,12 @@ component = dmc.Box(
             display='none',
             constrainOffset=40,
             dimensions={
-                "initialWidth": 260,
+                "initialWidth": 280,
                 "maxWidth": 500,
-                "minWidth": 200,
+                "minWidth": 240,
                 "initialHeight": 260,
                 "maxHeight": 400,
-                "minHeight": 220,
+                "minHeight": 240,
             },
         ),
     ]
@@ -52894,13 +53304,13 @@ This component supports Styles API. With Styles API, you can customize styles of
 
 - currentPosition (dict; optional):
     Actual viewport position in pixels. Updated after dragging and
-    programmatic position changes.
+    programmatic position changes. Read-only.
 
     `currentPosition` is a dict with keys:
 
 - currentSize (dict; optional):
     Actual window size in pixels. Updated after pointer resizing and
-    immediately for keyboard resizing.
+    immediately for keyboard resizing. Read-only.
 
     `currentSize` is a dict with keys:
 
@@ -52952,6 +53362,26 @@ This component supports Styles API. With Styles API, you can customize styles of
     Element modifiers transformed into `data-` attributes. For
     example: "xl" or {"data-size": "xl"}. Can also be a list of
     strings or dicts for multiple modifiers. Falsy values are removed.
+
+- persisted_props (list of strings; optional):
+    Properties whose user interactions will persist after refreshing
+    the component or the page. Since only `value` is allowed this prop
+    can normally be ignored.
+
+- persistence (string | number | boolean; optional):
+    Used to allow user interactions in this component to be persisted
+    when the component - or the page - is refreshed. If `persisted` is
+    truthy and hasn't changed from its previous value, a `value` that
+    the user has changed while using the app will keep that change, as
+    long as the new `value` also matches what was given originally.
+    Used in conjunction with `persistence_type`. Note:  The component
+    must have an `id` for persistence to work.
+
+- persistence_type (a value equal to: 'local', 'session', 'memory'; optional):
+    Where persisted user changes will be stored: memory: only kept in
+    memory, reset on page refresh. local: window.localStorage, data is
+    kept after the browser quit. session: window.sessionStorage, data
+    is cleared once the browser quit.
 
 - portalProps (dict; optional):
     Props passed to Portal, such as target and reuseTargetNode.
@@ -56371,7 +56801,7 @@ dmc.MantineProvider(theme={"fontWeights": {"medium": 500}})
 
 #### HoverCard touch behavior and accessibility improvements
 
-* HoverCard now opens on keyboard focus, closes with `Escape` or a press outside, and is announced by screen readers. New `events`, `interactive`, `role` and `returnFocus` props, and `onDismiss` callback.
+* HoverCard now opens on keyboard focus, closes with `Escape` or a press outside, and is announced by screen readers.
 * HoverCard no longer opens with a tap on touch devices. To restore the previous behavior:
 
 ```python
@@ -56380,6 +56810,14 @@ dmc.HoverCard(
     closeOnEscape=False,
 )
 ```
+
+####  React 19 compatibility with third-party Dash components
+Some third-party Dash components may not work correctly when rendered inside Mantine components that use 
+React 19's `Activity` mechanism to manage hidden content. Symptoms can include components reverting to a loading state,
+callback outputs no longer updating, or stale content appearing when switching tabs or reopening collapsed panels.
+
+To avoid these issues, use `keepMounted=True` and `keepMountedMode="display-none"` on the containing Mantine component.
+Both are defaults in DMC 3.1 and later. This keeps children mounted and hides them using CSS instead of React's `Activity` mechanism.
 
 #### v3 Other changes
 
@@ -61594,18 +62032,19 @@ This can improve performance when rendering large lists with identical responsiv
 Release announcement for Dash Mantine Components v3.1.0  
 Category: Releases  
 
-XXX XX, 2026  
+December 8, 2026
 
-Based on Mantine 9.x.x
+Based on Mantine 9.7.4
 
-See the full [Changelog](https://github.com/snehilvj/dash-mantine-components/releases/tag/3.1.0)  
-
+See the full [Changelog](https://github.com/snehilvj/dash-mantine-components/releases/tag/3.1.0)
 
 ### RollingNumber component
 
 New [RollingNumber](/components/rolling-number) component animates value changes with rolling digit transitions. Each
-digit independently rolls to its new position when the value changes:
+digit rolls independently to its new position when the value changes.
 
+`RollingNumber` works well with live metrics that update through Dash callbacks, including [streaming](https://dash.plotly.com/streaming-callbacks)
+and [WebSocket](https://dash.plotly.com/websocket-callbacks) callbacks.
 
 ```python
 from dash import callback, Input, Output, State, ctx
@@ -61636,13 +62075,520 @@ component = dmc.Stack(
     prevent_initial_call=True,
 )
 def update_value(increment, decrement, random_click, value):
-    print("value *********", value)
     if ctx.triggered_id == "rn-increment":
         return value + 1
     if ctx.triggered_id == "rn-decrement":
         return value - 1
     return random.randint(1000, 9999)
 ```
+### MaskInput component
+
+New [MaskInput](/components/maskinput) component simplifies input validation by restricting input to a specified format.
+The `complete` prop indicates when all required characters have been entered. Use it in a callback to update the built-in `success` and `error` props to display validation feedback and messages.
+
+```python
+from dash import Input, Output, callback
+import dash_mantine_components as dmc
+
+component = dmc.MaskInput(
+    id="mask-input-validation",
+    label="Phone number",
+    placeholder="(___) ___-____",
+    w=300,
+    required=True,
+    mask="(999) 999-9999"
+)
+
+@callback(
+    Output("mask-input-validation", "success"),
+    Output("mask-input-validation", "error"),
+    Input("mask-input-validation", "n_blur"),
+    Input("mask-input-validation", "complete"),
+)
+def mask_input_validation(n_blur, complete):
+    if n_blur is None:
+        return "", ""
+    if complete:
+        return True, ""
+    else:
+        return "", "Please enter phone number with area code"
+```
+### Scroller component
+
+New [Scroller](/components/scroller) component displays horizontally scrollable content with navigation controls. It
+supports native scrolling via trackpad, shift + mouse wheel, touch gestures, and mouse drag.
+
+You can use any components as `Scroller` children. A common application is keeping tabs on a single line when there are
+more tabs than fit in the available space, particularly useful on mobile.
+
+```python
+import dash_mantine_components as dmc
+
+component = dmc.Tabs(
+    [
+        dmc.TabsList(
+            dmc.Scroller(
+                [
+                    dmc.TabsTab("First tab", value="tab-1"),
+                    dmc.TabsTab("Second tab", value="tab-2"),
+                    dmc.TabsTab("Third tab", value="tab-3"),
+                    dmc.TabsTab("Fourth tab", value="tab-4"),
+                    dmc.TabsTab("Fifth tab", value="tab-5"),
+                    dmc.TabsTab("Sixth tab", value="tab-6"),
+                    dmc.TabsTab("Seventh tab", value="tab-7"),
+                    dmc.TabsTab("Eighth tab", value="tab-8"),
+                    dmc.TabsTab("Ninth tab", value="tab-9"),
+                    dmc.TabsTab("Tenth tab", value="tab-10"),
+                ]
+            )
+        )
+    ],
+    value="tab-1",
+    w=500
+)
+```
+### FloatingWindow component
+
+New [FloatingWindow](/components/floatingwindow) component lets you add movable, resizable windows to your app.
+
+Use it for tools, inspectors, settings panels, or other content that users may want to keep visible while interacting with the rest of the app.
+
+```python
+from dash import  Input, Output, State, callback
+import dash_mantine_components as dmc
+
+component = dmc.Box(
+    [
+        dmc.Button("Show floating window", id="fw-toggle8"),
+        dmc.FloatingWindow(
+            [
+                dmc.Group(
+                    [
+                        dmc.Text("Resize demo"),
+                        dmc.Button("X", size="sm", variant="subtle", color="gray", id="fw-close8"),
+                    ],
+                    justify="space-between",
+                    mb="md",
+                ),
+                dmc.Text("This is a floating window. You can drag it around.", fz="sm"),
+                dmc.Text(
+                    "Drag the grip icon in the bottom-right corner to resize. "
+                    "Use Arrow keys when the handle is focused: "
+                    "Left/Right for width, Up/Down for height.",
+                    fz="sm",
+                ),
+                dmc.FloatingWindowResizeHandle()
+            ],
+            id="floating-window8",
+            w=280,
+            p="md",
+            withBorder=True,
+            shadow="xl",
+            style={"cursor": "move"},
+            excludeDragHandleSelector="button",
+            initialPosition={"top": 300, "left": 20},
+            display='none',
+            constrainOffset=40,
+            dimensions={
+                "initialWidth": 280,
+                "maxWidth": 500,
+                "minWidth": 240,
+                "initialHeight": 260,
+                "maxHeight": 400,
+                "minHeight": 240,
+            },
+        ),
+    ]
+)
+
+@callback(
+    Output("floating-window8", "display"),
+    Output("fw-toggle8", "children"),
+    Input("fw-toggle8", "n_clicks"),
+    Input("fw-close8", "n_clicks"),
+    State("floating-window8", "display"),
+    prevent_initial_call=True,
+)
+def toggle_window(toggle_clicks, close_clicks, display ):
+    if display=='none':
+        return "block", "Hide floating window"
+    return "none", "Show floating window"
+```
+### Toggle component
+
+New [Toggle](/components/toggle) component is a button that switches between active and inactive states.
+
+Common applications include toolbar controls such as bold, italic, and underline, as well as map display options.
+
+```python
+import dash_mantine_components as dmc
+from dash_iconify import DashIconify
+
+component = dmc.Group(
+    [
+        dmc.Toggle(
+            DashIconify(icon="tabler:bold", height=18),
+            **{"aria-label": "Bold"},
+        ),
+        dmc.Toggle(
+            DashIconify(icon="tabler:italic", height=18),
+            active=True,
+            **{"aria-label": "Italic"},
+        ),
+        dmc.Toggle(
+            DashIconify(icon="tabler:underline", height=18),
+            **{"aria-label": "Underline"},
+        ),
+    ]
+)
+```
+### InlineDateTimePicker component
+
+New [InlineDateTimePicker](/components/inlinedatetimepicker) component displays a calendar with a time picker directly
+in the page, without requiring a dropdown. It supports both single-date and range selection.
+
+
+```python
+import dash_mantine_components as dmc
+from dash import Input, Output,  callback
+
+
+component = dmc.Box(
+    [
+        dmc.InlineDateTimePicker(
+            id="inline-datetime-picker",
+            w=250,
+        ),
+        dmc.Text(id="selected-inline-datetime"),
+    ]
+)
+
+
+@callback(Output("selected-inline-datetime", "children"), Input("inline-datetime-picker", "value"))
+def update_output(d):
+    return f"You have selected {d}"
+```
+### Lightbox component
+
+New [Lightbox](/components/lightbox) component brings a full-featured photo and video gallery to Dash apps. It includes
+fullscreen viewing, image zoom, swipe navigation on mobile, video playback, image downloads, and more.
+
+Click any image to open the lightbox:
+
+```python
+import dash_mantine_components as dmc
+from dash import Output, Input, State, callback, ALL, ctx, html
+
+
+images = [
+    "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png",
+    "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-2.png",
+    "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-3.png",
+    "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-4.png",
+    "https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-5.png",
+]
+
+slides = [{"src": src} for src in images]
+
+component = dmc.Box(
+    [
+        dmc.Lightbox(
+            id="lightbox-all",
+            opened=False,
+            slides=slides,
+            currentIndex=0,
+            withZoom=True,
+            withThumbnails=True,
+            withFullscreen=True,
+            withDownload=True,
+            loop=True
+        ),
+        dmc.SimpleGrid(
+            cols=3,
+            children=[
+                html.Div(
+                    dmc.Image(src=src, radius="md"),
+                    style={"cursor": "pointer"},
+                    id={"type": "lightbox-image-all", "index": i},
+                )
+                for i, src in enumerate(images)
+            ],
+        ),
+    ]
+)
+
+
+
+@callback(
+    Output("lightbox-all", "opened"),
+    Output("lightbox-all", "currentIndex"),
+    Input({"type": "lightbox-image-all", "index": ALL}, "n_clicks"),
+    prevent_initial_call=True,
+)
+def open_lightbox(_):
+    index = ctx.triggered_id["index"]
+    return True, index
+```
+### Schedule component
+
+New [Schedule](/components/schedule) component brings a full calendar and scheduling interface to Dash. It includes Day,
+Week, Month, and Year views, with support for recurring events, background events, and an agenda view. Each view can be
+customized, event clicks are available in Dash callbacks, and the responsive layout adapts the calendar to smaller screens.
+
+```python
+import json
+import dash_mantine_components as dmc
+from dash import Input, Output, State, callback
+from .data import events
+
+
+component = dmc.Box([
+    dmc.Schedule(events=events, id="schedule-clickdata", view="month"),
+    dmc.Modal(
+        id="event-modal",
+        title="Event details",
+        centered=True,
+        children=dmc.CodeHighlight(
+            id="event-data",
+            language="json",
+            code="{}",
+        ),
+    ),
+])
+
+@callback(
+    Output("event-modal", "opened"),
+    Output("event-data", "code"),
+    Input("schedule-clickdata", "eventClickData"),
+    prevent_initial_call=True,
+)
+def show_event(event):
+    if not event:
+        return False, "{}"
+    return True, json.dumps(event, indent=2, default=str)
+```
+#### Day View
+
+Day view displays a single day with configurable time slots, an all-day event section, a current time indicator, and business hours highlighting.
+
+```python
+from datetime import datetime
+import dash_mantine_components as dmc
+
+today = datetime.now().date()
+
+events = [
+    {
+        "id": 1,
+        "title": "Morning Standup",
+        "start": f"{today} 09:00:00",
+        "end": f"{today} 09:30:00",
+        "color": "blue",
+    },
+    {
+        "id": 2,
+        "title": "Team Meeting",
+        "start": f"{today} 11:00:00",
+        "end": f"{today} 12:00:00",
+        "color": "green",
+    },
+    {
+        "id": 3,
+        "title": "Code Review",
+        "start": f"{today} 14:00:00",
+        "end": f"{today} 15:00:00",
+        "color": "violet",
+    },
+]
+
+component = dmc.Schedule(
+    events=events,
+    date=today,
+    view="day",
+    dayViewProps={
+        "startTime": "08:00:00",
+        "endTime": "18:00:00",
+    },
+)
+```
+#### Week View
+
+Week view displays a weekly calendar grid with time slots, week numbers, weekend day toggling, and events spanning multiple days.
+
+```python
+from datetime import datetime, timedelta
+import dash_mantine_components as dmc
+
+today = datetime.now().date()
+tomorrow = today + timedelta(days=1)
+
+# Monday of the current week
+week_start = today - timedelta(days=today.weekday())
+
+events = [
+    {
+        "id": 1,
+        "title": "Morning Standup",
+        "start": f"{today} 09:00:00",
+        "end": f"{today} 09:30:00",
+        "color": "blue",
+    },
+    {
+        "id": 2,
+        "title": "Team Meeting",
+        "start": f"{tomorrow} 11:00:00",
+        "end": f"{tomorrow} 12:00:00",
+        "color": "green",
+    },
+    {
+        "id": 3,
+        "title": "Code Review",
+        "start": f"{today} 14:00:00",
+        "end": f"{today} 15:00:00",
+        "color": "violet",
+    },
+    {
+        "id": 4,
+        "title": "Company Holiday",
+        "start": f"{week_start} 00:00:00",
+        "end": f"{week_start + timedelta(days=2)} 00:00:00",
+        "color": "red",
+    },
+    {
+        "id": 5,
+        "title": "Release Day",
+        "start": f"{week_start} 00:00:00",
+        "end": f"{week_start + timedelta(days=2)} 00:00:00",
+        "color": "orange",
+    },
+]
+
+component = dmc.Schedule(
+    events=events,
+    date=today,
+    view="week",
+    weekViewProps={
+        "startTime": "08:00:00",
+        "endTime": "18:00:00",
+    },
+)
+```
+#### Month View
+
+Month view displays a monthly calendar grid with event overflow handling, outside days, and week numbers.
+
+```python
+from datetime import datetime, timedelta
+import dash_mantine_components as dmc
+
+today = datetime.now().date()
+
+events = [
+    {
+        "id": 1,
+        "title": "Team Meeting",
+        "start": f"{today} 09:00:00",
+        "end": f"{today} 10:30:00",
+        "color": "blue",
+    },
+    {
+        "id": 2,
+        "title": "Project Deadline",
+        "start": f"{today + timedelta(days=5)} 00:00:00",
+        "end": f"{today + timedelta(days=6)} 00:00:00",
+        "color": "red",
+    },
+]
+
+component = dmc.Schedule(
+    events=events,
+    date=today,
+    view="month",
+)
+```
+#### Year View
+
+Year view provides a 12-month overview organized by quarters, with day-level event indicators.
+
+```python
+from datetime import datetime, timedelta
+import dash_mantine_components as dmc
+
+this_year = datetime.now().year
+
+events = [
+    {
+        "id": 1,
+        "title": "New Year",
+        "start": f"{this_year}-01-01 00:00:00",
+        "end": f"{this_year}-01-02 00:00:00",
+        "color": "blue",
+    },
+    {
+        "id": 2,
+        "title": "Spring Event",
+        "start": f"{this_year}-03-15 00:00:00",
+        "end": f"{this_year}-03-16 00:00:00",
+        "color": "green",
+    },
+]
+
+component = dmc.Schedule(
+    events=events,
+    date=datetime.now().date(),
+    view="year",
+)
+```
+#### Mobile Month View
+
+Mobile month view provides a mobile-optimized calendar with an event details panel for the selected day.
+
+```python
+from datetime import date
+import dash_mantine_components as dmc
+
+events = [
+    {
+        "id": 1,
+        "title": "Team Meeting",
+        "start": "2027-05-05 09:00:00",
+        "end": "2027-05-05 10:00:00",
+        "color": "blue",
+    },
+    {
+        "id": 2,
+        "title": "Project Review",
+        "start": "2027-05-05 14:00:00",
+        "end": "2027-05-05 15:30:00",
+        "color": "green",
+    },
+    {
+        "id": 3,
+        "title": "Conference",
+        "start": "2027-05-10 00:00:00",
+        "end": "2027-05-12 00:00:00",
+        "color": "violet",
+    },
+]
+
+component = dmc.Schedule(
+    id="schedule-mobilemonth",
+    events=events,
+    date="2027-05-05",
+    view="month",
+    layout="responsive",
+    mobileMonthViewProps= {"defaultSelectedDate":"2027-05-05"},
+    w=400,
+)
+```
+### Thank you Contributors!
+All the new components in this release were added by Dash community members.  Big thanks to:
+
+ - @rudibroekhuizen for the `Lightbox` component.
+ - @budescode for the `RollingNumber`, `Toggle`, `Scroller`, and `MaskInput` components,
+ - @SchutteAndrew for the `Schedule` component.
+ - @odorikakeru for the `FloatingWindow` component.
+ - @jksinton for the `InlineDateTimePicker` component.
 
 ## CSS Variables  
 How to use CSS variables with Dash Mantine Components.  
