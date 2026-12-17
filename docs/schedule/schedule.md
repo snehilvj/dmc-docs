@@ -130,15 +130,160 @@ default_schedule_labels = {
 
 .. exec::docs.schedule.locale
 
+### Events
 
-### Date and time considerations
-When using `datetime.now()`, Python uses the server's date and time, not the user's browser time. The server may be in
+The `events` prop accepts a list of event dictionaries. There are three types of events:
+
+- One-off events
+- Recurring series events
+- Recurring override events
+
+All event types share the same base properties.
+
+#### One-off Events
+
+A one-off event does not repeat.
+
+```python
+events = [
+    {
+        "id": "meeting-1",
+        "title": "Team sync",
+        "start": "2024-01-15 10:00:00",
+        "end": "2024-01-15 11:00:00",
+        "color": "blue",
+    }
+]
+```
+
+#### Recurring Events
+
+A recurring event uses an RFC 5545 recurrence rule to generate multiple occurrences.
+
+```python
+events = [
+    {
+        "id": "weekly-planning",
+        "title": "Weekly planning",
+        "start": "2024-01-15 10:00:00",
+        "end": "2024-01-15 11:00:00",
+        "color": "blue",
+        "recurrence": {
+            "rrule": "FREQ=WEEKLY;BYDAY=MO;COUNT=12",
+            "exdate": ["2024-02-12 10:00:00"],
+            "dtstart": "2024-01-15 10:00:00",
+        },
+    }
+]
+```
+
+The `recurrence` property accepts:
+
+- `rrule`: Recurrence rule string.
+- `exdate`: Optional list of dates to exclude from the series.
+- `dtstart`: Optional start date for the recurrence rule.
+
+See the [Recurring Events Guide](https://mantine.dev/llms/schedule-recurring-events.md) for details on recurrence rules.
+
+#### Recurring Override Events
+
+An override event replaces a single occurrence of a recurring series. Use `recurringEventId` to identify the parent series and `recurrenceId` to identify the original occurrence.
+
+For example, this moves the January 15 planning meeting to January 17:
+
+```python
+events = [
+    {
+        "id": "weekly-planning",
+        "title": "Weekly planning",
+        "start": "2024-01-15 10:00:00",
+        "end": "2024-01-15 11:00:00",
+        "color": "blue",
+        "recurrence": {
+            "rrule": "FREQ=WEEKLY;BYDAY=MO;COUNT=12",
+        },
+    },
+    {
+        "id": "weekly-planning-override",
+        "title": "Weekly planning (moved)",
+        "start": "2024-01-17 16:00:00",
+        "end": "2024-01-17 17:00:00",
+        "color": "grape",
+        "recurringEventId": "weekly-planning",
+        "recurrenceId": "2024-01-15 10:00:00",
+    },
+]
+```
+
+#### Event Properties
+
+All events support the following properties:
+
+| Property | Description |
+| --- | --- |
+| `id` | Unique event identifier. |
+| `title` | Event title displayed in the schedule. |
+| `start` | Event start date and time. |
+| `end` | Event end date and time. |
+| `color` | Event background color. Accepts a Mantine theme color or CSS color. |
+| `variant` | Event style: `"filled"` or `"light"`. Defaults to `"light"`. |
+| `display` | Set to `"background"` to display the event as a full-width background block. Defaults to `"default"`. |
+| `payload` | Optional custom data attached to the event. |
+
+The `start` and `end` properties accept date and time strings in `YYYY-MM-DD HH:mm:ss` format.
+
+#### Custom Event Data
+
+Use `payload` to attach additional data to an event. The `Schedule` does not use this data, but it is available in the 
+`eventClickData` prop when an event is clicked.
+
+```python
+events = [
+    {
+        "id": "meeting-1",
+        "title": "Team sync",
+        "start": "2024-01-15 10:00:00",
+        "end": "2024-01-15 11:00:00",
+        "color": "blue",
+        "payload": {
+            "description": "Weekly planning meeting",
+            "attendees": ["Alice", "Bob"],
+            "location": "Conference room A",
+        },
+    }
+]
+```
+
+#### Recurring Event Metadata
+
+Events generated from a recurring series include a `recurringInstance` property. This metadata is available in the
+`eventClickData` prop when an event is clicked.
+
+It includes:
+
+- `isRecurringInstance`: Whether the event was generated from a recurrence rule.
+- `recurringEventId`: ID of the parent series.
+- `recurrenceId`: Original occurrence date and time.
+- `originalStart`: Original start date and time, before drag and drop updates.
+- `originalEnd`: Original end date and time, before drag and drop updates.
+
+
+
+
+### Date and time
+
+
+Event data and callback payloads use these date formats:
+
+| Format | Example |
+| --- | --- |
+| Date | `2024-01-15` |
+| Date and time | `2024-01-15 10:00:00` |
+
+Note: When using `datetime.now()`, Python uses the server's date and time, not the user's browser time. The server may be in
 a different timezone, and in some hosting environments the app may restart infrequently, meaning the date is not updated
-until the next restart.
-
-This can cause events to appear on the wrong date or at the wrong time.
-
-If dates need to reflect the user's local time or update automatically, consider generating them in the browser using JavaScript.
+until the next restart. This can cause events to appear on the wrong date or at the wrong time. If dates need to reflect
+the user's local time or update automatically, consider generating them in the browser using JavaScript.
 
 
 ### Styles API
