@@ -75,10 +75,6 @@ Each function must match the structure expected by Mantine. To learn what argume
 used — refer to the [Mantine documentation](https://mantine.dev). You’ll also find complete working examples in the relevant sections of the DMC docs.
 
 
-
-
-
-
 ### Passing Extra Options
 
 You can pass extra options from Python to customize how the JavaScript function behaves.
@@ -107,7 +103,16 @@ dmcfuncs.formatTemperature = function (value, { unit }) {
   return `${value.toFixed(1)} °C`;
 };
 ```
+Note: DMC adds `options` after the arguments passed by the component. For example, if the component passes
+`(value, index)`, your function receives `(value, index, options)`.
 
+To see which arguments a component passes, check its documentation or TypeScript definitions. You can also log the arguments:
+
+```js
+dmcfuncs.myFunction = (...args) => {
+    console.log(args);
+};
+```
 ###  Returning a Component
 
 Its also possible to return React components.  To do this:
