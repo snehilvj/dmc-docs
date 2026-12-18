@@ -1,0 +1,41 @@
+// This isn't working currently.  It may be too complex to work with functions-as-props
+
+
+var dmc = window.dash_mantine_components;
+var dmcfuncs = window.dashMantineFunctions = window.dashMantineFunctions || {};
+
+dmcfuncs.renderItemHovercard = (item, index) =>
+    window.React.createElement(
+        dmc.Badge,
+        {key: index},
+        item
+    );
+
+dmcfuncs.renderOverflowHovercard = (items) => {
+    console.log("Overflow items:", items);
+
+    return window.React.createElement(
+        dmc.HoverCard,
+        {openDelay: 200, closeDelay: 300},
+        window.React.createElement(
+            dmc.HoverCardTarget,
+            null,
+            window.React.createElement(
+                dmc.Badge,
+                null,
+                `+${items.length} more`
+            )
+        ),
+        window.React.createElement(
+            dmc.HoverCardDropdown,
+            null,
+            ...items.map((item, index) =>
+                window.React.createElement(
+                    dmc.Text,
+                    {key: index, size: "sm"},
+                    item
+                )
+            )
+        )
+    );
+};
