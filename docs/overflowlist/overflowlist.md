@@ -59,6 +59,15 @@ example to keep the last items of breadcrumbs visible.
 
 .. exec::docs.overflowlist.collapsefrom
 
+### Hovercard example
+
+You can use any React components in `renderOverflow` function. This example displays collapsed items inside `HoverCard`.
+
+Note that this uses the Mantine `HoverCard` component directly, rather than the DMC version of the HoverCard.  More details
+in the [Functions as props](/functions-as-props) section.
+
+.. exec::docs.overflowlist.hovercard
+
 
 ### Styles API
 
