@@ -35,6 +35,9 @@ The `target` property is optional. Steps without a target are displayed in the c
 
 `title` and `body` support Dash components, allowing you to include other components in a tour step.
 
+You can update `steps` in a Dash callback. Make sure the tour is closed (`active=False`) before updating steps to
+prevent it from displaying an outdated step.
+
 ### Complex example
 
 A dashboard onboarding tour: it starts with a centered welcome step, scrolls to targets
@@ -43,6 +46,7 @@ inside `ScrollArea` and changes `position` and `spotlightPadding` of individual 
 
 .. exec3::docs.tour.complex
 
+
 ### Beacon example
 
 Set `mode="beacon"` to display pulsing beacons next to all targets instead of a sequential
@@ -50,6 +54,15 @@ walkthrough. Users can click beacons in any order to open tooltips. Beacons stay
 until `active` is set to `False`.
 
 .. exec::docs.tour.beacon
+
+
+### Interactive tutorial example
+
+This example uses Dash components inside a Tour tooltip to create an  interactive guided tutorial. Clicking 
+the button in the tooltip fills in the search field. The next step lets users try a search of their own.
+
+
+.. exec3::docs.tour.interactive_tour
 
 ### Overlay configuration
 
@@ -62,7 +75,7 @@ Dropdowns rendered in a portal (`Select`, `Menu`, etc.) are displayed below the 
 To use them with `withOverlayInteraction`, set their `zIndex` to a value greater than
 the tour `zIndex`, for example `comboboxProps={"zIndex": 10001}`.
 
-.. exec::docs.tour.interactive
+.. exec::docs.tour.overlay
     :code: false
 
 ### Step targets
@@ -87,6 +100,7 @@ the center of the target, for example, when the target is too large to fit the t
 Use `labels` prop to translate navigation buttons:
 
 .. exec::docs.tour.labels
+
 
 
 
