@@ -38,13 +38,15 @@ pip install dash-ag-grid
 
 ---
 
+The sample data file is included in this repository at `data/space-mission-data.csv` (a trimmed copy of the Plotly datasets file). Run the example from the repository root, or adjust the path to where you saved the file.
+
 ```python
 import dash_mantine_components as dmc
 import dash_ag_grid as dag
 import pandas as pd
 from dash import Dash
 
-df = pd.read_csv("https://raw.githubusercontent.com/plotly/datasets/master/ag-grid/space-mission-data.csv")
+df = pd.read_csv("data/space-mission-data.csv")
 
 app = Dash()
 

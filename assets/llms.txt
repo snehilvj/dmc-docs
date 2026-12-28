@@ -16357,13 +16357,15 @@ pip install dash-ag-grid
 
 ---
 
+The sample data file is included in this repository at `data/space-mission-data.csv` (a trimmed copy of the Plotly datasets file). Run the example from the repository root, or adjust the path to where you saved the file.
+
 ```python
 import dash_mantine_components as dmc
 import dash_ag_grid as dag
 import pandas as pd
 from dash import Dash
 
-df = pd.read_csv("https://raw.githubusercontent.com/plotly/datasets/master/ag-grid/space-mission-data.csv")
+df = pd.read_csv("data/space-mission-data.csv")
 
 app = Dash()
 
@@ -16421,10 +16423,12 @@ theme changes, the grid updates automatically. No callback is required.
 
 ```python
 # dash-ag-grid >= 33.3.3
+from pathlib import Path
+
 import dash_ag_grid as dag
 import pandas as pd
 
-df = pd.read_csv("https://raw.githubusercontent.com/plotly/datasets/master/ag-grid/olympic-winners.csv")
+df = pd.read_csv(Path(__file__).resolve().parents[2] / "data" / "olympic-winners.csv")
 
 theme =  {
     "function": (
@@ -16454,11 +16458,13 @@ customization using the `theme` prop to set fonts and accent colors.
 
 ```python
 # dash-ag-grid >= 33.3.3
+from pathlib import Path
+
 import dash_ag_grid as dag
 from dash import clientside_callback, Input, Output, html
 import pandas as pd
 
-df = pd.read_csv("https://raw.githubusercontent.com/plotly/datasets/master/ag-grid/olympic-winners.csv")
+df = pd.read_csv(Path(__file__).resolve().parents[2] / "data" / "olympic-winners.csv")
 
 theme =  {
     "function": (
@@ -16523,11 +16529,13 @@ Here is an example of the callback:
 
 ```python
 # Example for dash-ag-grid<=33.0.0
+from pathlib import Path
+
 import dash_ag_grid as dag
 import pandas as pd
 from dash import callback, Input, Output
 
-df = pd.read_csv("https://raw.githubusercontent.com/plotly/datasets/master/ag-grid/space-mission-data.csv")
+df = pd.read_csv(Path(__file__).resolve().parents[2] / "data" / "space-mission-data.csv")
 
 component = dag.AgGrid(
     rowData=df.to_dict("records"),
@@ -50502,8 +50510,9 @@ This component supports Styles API. With Styles API, you can customize styles of
     tab-index.
 
 - target_id (string; optional):
-    Component id to observe for loading completion. Defaults to Dash
-    Pages content container '_pages_content'.
+    Component id to observe for loading completion (Dash >= 3 only).
+    Defaults to Dash Pages content container '_pages_content'. For
+    Dash 2 use reinitialize prop instead.
 
 - variant (a value equal to: 'none', 'light', 'filled'; optional):
     Controls active element style, `'filled'` by default.
@@ -68853,11 +68862,14 @@ The styles applied to `Typography` children can be found in the [Mantine GitHub 
 You can use `Typography` to apply Mantine's typography styles to Dash’s html components. Below is an example of styling a table:  
 
 ```python
-from dash import  html
+from pathlib import Path
+
+from dash import html
+
 import dash_mantine_components as dmc
 import pandas as pd
 
-df = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/master/solar.csv')
+df = pd.read_csv(Path(__file__).resolve().parents[2] / "data" / "solar.csv")
 
 def generate_table(dataframe, max_rows=10):
     return html.Table([

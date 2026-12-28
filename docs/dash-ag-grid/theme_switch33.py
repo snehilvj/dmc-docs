@@ -1,8 +1,10 @@
 # dash-ag-grid >= 33.3.3
+from pathlib import Path
+
 import dash_ag_grid as dag
 import pandas as pd
 
-df = pd.read_csv("https://raw.githubusercontent.com/plotly/datasets/master/ag-grid/olympic-winners.csv")
+df = pd.read_csv(Path(__file__).resolve().parents[2] / "data" / "olympic-winners.csv")
 
 theme =  {
     "function": (

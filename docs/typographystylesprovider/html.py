@@ -1,9 +1,12 @@
 
-from dash import  html
+from pathlib import Path
+
+from dash import html
+
 import dash_mantine_components as dmc
 import pandas as pd
 
-df = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/master/solar.csv')
+df = pd.read_csv(Path(__file__).resolve().parents[2] / "data" / "solar.csv")
 
 def generate_table(dataframe, max_rows=10):
     return html.Table([

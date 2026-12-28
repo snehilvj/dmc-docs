@@ -1,0 +1,26 @@
+mission,company,location,date,time,rocket,price,successful
+CRS SpX-25,SpaceX,"LC-39A, Kennedy Space Center, Florida, USA",2022-07-15,0:44:00,Falcon 9 Block 5,12480000,True
+LARES 2 & Cubesats,ESA,"ELV-1, Guiana Space Centre, French Guiana, France",2022-07-13,13:13:00,Vega C,4470000,True
+Wise One Looks Ahead (NROL-162),Rocket Lab,"Rocket Lab LC-1A, Māhia Peninsula, New Zealand",2022-07-13,6:30:00,Electron/Curie,9750000,True
+TROPICS Flight 1,Astra,"SLC-46, Cape Canaveral SFS, Florida, USA",2022-07-12,17:43:00,Rocket 3,3670000,False
+Starlink Group 3-1,SpaceX,"SLC-4E, Vandenberg SFB, California, USA",2022-07-11,1:39:00,Falcon 9 Block 5,11590000,True
+Starlink Group 4-21,SpaceX,"SLC-40, Cape Canaveral SFS, Florida, USA",2022-07-07,13:11:00,Falcon 9 Block 5,2330000,False
+"DS-EO, NeuSAR, SCOOB-I & POEM",ISRO,"Second Launch Pad, Satish Dhawan Space Centre, India",2022-06-30,12:32:00,PSLV-CA,21050000,True
+SES-22,SpaceX,"SLC-40, Cape Canaveral SFS, Florida, USA",2022-06-29,21:04:00,Falcon 9 Block 5,16350000,True
+CAPSTONE,Rocket Lab,"Rocket Lab LC-1B, Māhia Peninsula, New Zealand",2022-06-28,9:55:00,Electron/Photon,3630000,True
+Measat-3d & GSAT-24,Arianespace,"ELA-3, Guiana Space Centre, French Guiana, France",2022-06-22,21:50:00,Ariane 5 ECA,1020000,True
+Globalstar FM15 & USA 328 to 331,SpaceX,"SLC-40, Cape Canaveral SFS, Florida, USA",2022-06-19,4:27:00,Falcon 9 Block 5,24900000,True
+SARah 1,SpaceX,"SLC-4E, Vandenberg SFB, California, USA",2022-06-18,14:19:00,Falcon 9 Block 5,19560000,True
+Starlink Group 4-19,SpaceX,"LC-39A, Kennedy Space Center, Florida, USA",2022-06-17,16:09:00,Falcon 9 Block 5,23140000,True
+Nilesat-301,SpaceX,"SLC-40, Cape Canaveral SFS, Florida, USA",2022-06-08,21:04:00,Falcon 9 Block 5,19220000,True
+Progress MS-20,Roscosmos,"Site 31/6, Baikonur Cosmodrome, Kazakhstan",2022-06-03,9:32:00,Soyuz 2.1a,12620000,True
+Transporter 5,SpaceX,"SLC-40, Cape Canaveral SFS, Florida, USA",2022-05-25,18:35:00,Falcon 9 Block 5,16680000,True
+Starlink Group 4-18,SpaceX,"LC-39A, Kennedy Space Center, Florida, USA",2022-05-18,10:59:00,Falcon 9 Block 5,2250000,True
+Starlink Group 4-15,SpaceX,"SLC-40, Cape Canaveral SFS, Florida, USA",2022-05-14,20:40:00,Falcon 9 Block 5,24470000,True
+Starlink Group 4-13,SpaceX,"SLC-4E, Vandenberg SFB, California, USA",2022-05-13,22:07:00,Falcon 9 Block 5,20390000,True
+Starlink Group 4-17,SpaceX,"LC-39A, Kennedy Space Center, Florida, USA",2022-05-06,9:42:00,Falcon 9 Block 5,20100000,True
+There and Back Again,Rocket Lab,"Rocket Lab LC-1A, Māhia Peninsula, New Zealand",2022-05-02,22:49:00,Electron/Curie,1670000,True
+Starlink Group 4-16,SpaceX,"SLC-40, Cape Canaveral SFS, Florida, USA",2022-04-29,21:27:00,Falcon 9 Block 5,19830000,True
+SpaceX Crew-4,SpaceX,"LC-39A, Kennedy Space Center, Florida, USA",2022-04-27,7:52:00,Falcon 9 Block 5,5970000,True
+Starlink Group 4-14,SpaceX,"SLC-40, Cape Canaveral SFS, Florida, USA",2022-04-21,17:51:00,Falcon 9 Block 5,24270000,True
+NROL-85,SpaceX,"SLC-4E, Vandenberg SFB, California, USA",2022-04-17,13:13:00,Falcon 9 Block 5,17380000,True

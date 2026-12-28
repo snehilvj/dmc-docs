@@ -6,6 +6,8 @@ Example of
 """
 
 
+from pathlib import Path
+
 import dash_mantine_components as dmc
 from dash import Dash,  Input, Output, clientside_callback, callback
 from dash_iconify import DashIconify
@@ -15,7 +17,7 @@ import pandas as pd
 
 def make_grid():
     df = pd.read_csv(
-        "https://raw.githubusercontent.com/plotly/datasets/master/ag-grid/olympic-winners.csv"
+        Path(__file__).resolve().parents[2] / "data" / "olympic-winners.csv"
     )
 
     athlete_cellStyle = {
