@@ -1,9 +1,11 @@
 # Example for dash-ag-grid<=33.0.0
+from pathlib import Path
+
 import dash_ag_grid as dag
 import pandas as pd
 from dash import callback, Input, Output
 
-df = pd.read_csv("https://raw.githubusercontent.com/plotly/datasets/master/ag-grid/space-mission-data.csv")
+df = pd.read_csv(Path(__file__).resolve().parents[2] / "data" / "space-mission-data.csv")
 
 component = dag.AgGrid(
     rowData=df.to_dict("records"),
