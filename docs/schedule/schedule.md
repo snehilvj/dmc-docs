@@ -219,16 +219,17 @@ events = [
 
 All events support the following properties:
 
-| Property | Description |
-| --- | --- |
-| `id` | Unique event identifier. |
-| `title` | Event title displayed in the schedule. |
-| `start` | Event start date and time. |
-| `end` | Event end date and time. |
-| `color` | Event background color. Accepts a Mantine theme color or CSS color. |
-| `variant` | Event style: `"filled"` or `"light"`. Defaults to `"light"`. |
-| `display` | Set to `"background"` to display the event as a full-width background block. Defaults to `"default"`. |
-| `payload` | Optional custom data attached to the event. |
+| Property     | Description |
+|--------------|  |
+| `id`         | Unique event identifier. |
+| `title`      | Event title displayed in the schedule. |
+| `start`      | Event start date and time. |
+| `end`        | Event end date and time. |
+| `color`      | Event background color. Accepts a Mantine theme color or CSS color. |
+| `variant`    | Event style: `"filled"` or `"light"`. Defaults to `"light"`. |
+| `display`    | Set to `"background"` to display the event as a full-width background block. Defaults to `"default"`. |
+| `payload`    | Optional custom data attached to the event. |
+| `resourceId` | Resource ID that this event belongs to, used by resource view components |
 
 The `start` and `end` properties accept date and time strings in `YYYY-MM-DD HH:mm:ss` format.
 
