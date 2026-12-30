@@ -12,11 +12,12 @@ category: Miscellaneous
 
 ### Usage
 
+
+Use `ResourcesSchedule` for events organized  by resources such as rooms, employees, or equipment
+
 `ResourcesSchedule` is a wrapper component that combines `ResourcesDayView`, `ResourcesWeekView`, and `ResourcesMonthView`
 into a single component with view switching. It manages the current view and date state, passing
 common props to all three views automatically.
-
-Use `ResourcesSchedule` for events organized  by resources such as rooms, employees, or equipment
 
 .. exec::docs.resourcesschedule.usage
 
@@ -29,7 +30,7 @@ Use `ResourcesSchedule` for events organized  by resources such as rooms, employ
 
 Use the `date` and `view` prop to set the initial date and view, or update it in a callback.
 
-This example starts the resource schedule in the week view by setting view="week".
+This example starts the resource schedule in the week view by setting `view="week"`.
 
 .. exec::docs.resourcesschedule.date_view
 
@@ -42,21 +43,89 @@ This example displays the complete event data in a modal.
 .. exec::docs.resourcesschedule.eventclickdata
 
 
+### Events, labels, and locale
+
+For more details and examples on event data, labels, and localization, see the [Schedule](/components/schedule) documentation and the
+upstream Mantine documentation.
+
 ### View-specific props
 
-Use `dayViewProps`, `weekViewProps`, and `monthViewProps`  to pass props
-to the corresponding view component, for example to set different time ranges for Day and Week views.
+Use `dayViewProps`, `weekViewProps`, and `monthViewProps`  to pass props to the corresponding view component.
 
-For more information on the props available, see the Mantine docs for each view component:
+For examples and more information on the props available, see the Mantine docs for each view component:
 
 * [ResourcesDayView](https://mantine.dev/schedule/resources-day-view/) - Single day with time slots
 * [ResourcesWeekView](https://mantine.dev/schedule/resources-week-view/) - Full week with time slots
-* [ResourcesMonthView](https://mantine.dev/schedule/resources-day-view/) - Calendar month grid
+* [ResourcesMonthView](https://mantine.dev/schedule/resources-month-view/) - Calendar month grid
 
-### More information
+#### Resources Day View
 
-For additional details on customizing labels, localization, and event data, see the [Schedule](/components/schedule) documentation and the
-upstream Mantine documentation.
+The day view displays resources as rows and time slots as columns. Events are assigned to resources using the `resourceId` property in the event data.
+
+The following options are available:
+
+- Time range and intervals: Use `startTime` and `endTime` to set the visible time range. Set `intervalMinutes` to control the time slot size. Intervals can be set in minute increments that divide evenly into an hour, or in whole-hour increments such as 120 or 240 minutes.
+
+- Initial scroll position: Use `startScrollTime` to set the initial horizontal scroll position.
+- Resource groups: Use `groups` to organize resources under labeled headers. Group labels appear in a separate column to the left of resource labels. Use `groupLabelWidth` to control the width of this column.
+- All-day events: Events spanning an entire day are displayed as full-width bars at the top of the resource row. Multiple all-day events stack vertically.
+- Background events: Events with `display="background"` shade the entire resource row for their duration. Set `withInteractiveBackgroundEvents` to make them clickable.
+- Business hours: Use `businessHours` to define the business hours range and `highlightBusinessHours` to visually distinguish business hours from non-business hours.
+- Current time indicator: Set `withCurrentTimeIndicator` to display a line at the current time. Use `withCurrentTimeBubble` to show or hide the time label.
+- Event overflow: Use `maxEventsPerTimeSlot` to limit the number of visible events in a time slot. Additional events are accessible through a "+more" indicator. Use `moreEventsProps` to customize the indicator.
+- Layout: Use `slotWidth` to control the width of time slot columns and `rowHeight` to control the height of resource rows. Use `scrollAreaProps` to customize the scroll area.
+- Localization: Use `locale` to set the date formatting locale, `slotLabelFormat` and `headerFormat` to customize date and time labels, and `labels` to override UI text.
+- Static mode: Set `mode="static"` to disable interactions.
+
+#### Resources Week View
+
+The week view displays resources as rows and days of the week as columns, with time slots within each day. Events are assigned to resources using the `resourceId` property in the event data.
+
+The view supports two layouts:
+
+- Time layout: Displays events positioned within time slots across the week. Each day has a time axis, making it easy to compare resource schedules throughout the week.
+
+- Days layout: Set `layout="days"` to display one cell per resource per day, with events stacked within each cell. This provides a more compact overview of the week's events without displaying individual time slots.
+
+The following options are available:
+
+- Time range and intervals: Use `startTime` and `endTime` to set the visible time range. Set `intervalMinutes` to control the time slot size. Intervals can be set in minute increments that divide evenly into an hour, or in whole-hour increments such as 120 or 240 minutes.
+
+- Initial scroll position: Use `startScrollDateTime` to set the initial scroll position in the time layout, or `startScrollDate` in the days layout.
+- Resource groups: Use `groups` to organize resources under labeled headers. Group labels appear in a separate column to the left of resource labels. Use `groupLabelWidth` to control the width of this column.
+- All-day events: Events spanning an entire day are displayed as full-width bars within their day column. Multiple all-day events stack vertically. Background all-day events shade the entire day column.
+- Background events: Events with `display="background"` shade the time slots they cover in the time layout. Set `withInteractiveBackgroundEvents` to make them clickable. In the days layout, background events are displayed like regular events.
+- Business hours: Use `businessHours` to define the business hours range and `highlightBusinessHours` to visually distinguish business hours from non-business hours.
+- Current time indicator: Set `withCurrentTimeIndicator` to display a line at the current time. Use `withCurrentTimeBubble` to show or hide the time label. The indicator is available in the time layout only.
+- Week configuration: Use `firstDayOfWeek` to set the first day of the week, `withWeekendDays` to show or hide weekend columns, and `weekdayFormat` to customize weekday labels. Use `weekLabelFormat` to customize the week date range displayed in the header.
+- Event overflow: Use `maxEventsPerTimeSlot` to limit the number of visible events in a time slot or day cell. Additional events are accessible through a "+more" indicator. Use `moreEventsProps` to customize the indicator.
+- Layout and sizing: Use `slotWidth` to control the width of time slot columns in the time layout, `dayWidth` to control day column widths in the days layout, and `rowHeight` to control resource row heights. Use `scrollAreaProps` to customize the scroll area.
+- Localization: Use `locale` to set the date formatting locale and `labels` to override UI text.
+- Static mode: Set `mode="static"` to disable interactions.
+
+#### Resources Month View
+
+The month view displays a calendar grid with resources as rows and days as columns. Each day contains separate lanes for its resources, with events displayed in the lane corresponding to their assigned resource. This makes it easy to compare resource utilization throughout the month.
+
+The following options are available:
+
+- Resource groups: Use `groups` to organize resources under labeled headers. Group labels appear in a separate column to the left of resource labels. Use `groupLabelWidth` to control the width of this column.
+
+- Weekend visibility: Set `withWeekendDays` to `false` to hide weekend columns. Use `weekendDays` to specify which days are considered weekends.
+- Initial scroll position: Use `startScrollDate` to set the date displayed in the scroll area on initial render.
+- Column and row sizing: Use `dayWidth` to control the width of day columns and `rowHeight` to control the height of resource rows.
+- Event overflow: Use `maxEventsPerTimeSlot` to limit the number of visible events in each resource's day cell. Additional events are accessible through a "+N more" indicator, which opens a list of all events for that day. Use `moreEventsProps` to customize the dropdown, including displaying it as a modal instead of a popover.
+- Recurring events: Recurring events are automatically expanded for the visible month. Recurrence rules, exceptions, and modified instances are supported.
+- Highlight today: Set `highlightToday` to visually distinguish the current day.
+- Localization: Use `locale` to set the date formatting locale and `labels` to override UI text. Use `weekdayFormat` to customize weekday labels.
+- Header: Set `withHeader` to `false` to hide the default header and provide a custom header.
+- Static mode: Set `mode="static"` to disable interactions.
+
+
+### Limitations 
+
+Some interactive features available in the Mantine components are not currently supported by DMC. These include event
+drag and drop, event resizing, external drag and drop, and drag-to-select time slots.
 
 
 ### Styles API

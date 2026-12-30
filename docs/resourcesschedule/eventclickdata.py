@@ -4,8 +4,8 @@ import dash_mantine_components as dmc
 from dash import Input, Output, callback
 from .data import resources, events
 
-
 today = date.today()
+
 component = dmc.Box([
     dmc.ResourcesSchedule(
         id="resources-schedule-clickdata",
