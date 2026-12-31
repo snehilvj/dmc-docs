@@ -94,14 +94,6 @@ String values longer than 20 characters wrap onto multiple lines. These values h
 
 .. exec::docs.jsonviewer.collapse
 
-### Custom labels
-
-`sizeLabel` formats the total number of entries. `truncatedLabel` receives the number of hidden entries and returns the full row text.
-Both functions receive a count and the node type (`'object'` or `'array'`).
-`copyAllAriaLabel` sets the accessible name of the copy all button independently of its tooltip:
-
-.. exec::docs.jsonviewer.labels
-
 
 ### Sort keys
 
