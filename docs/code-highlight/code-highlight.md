@@ -3,21 +3,14 @@ name: CodeHighlight
 description: Use CodeHighlight component for highlighting code snippets with syntax highlighting for different languages like python, cpp, javascript, etc.
 endpoint: /components/code-highlight
 package: dash_mantine_components
-category: Typography
+category: Data Display
 ---
 
 .. toc::
 .. llms_copy::CodeHighlight
 
 
-### CSS Extensions
-
-As of DMC 1.2.0, `CodeHightlight` component styles are bundled automatically, so you no longer need to include a separate CSS file.
-If you're using an older version of DMC, refer to the [migration guide](/migration) for instructions on including optional stylesheets.
-
-
-
-### Simple Usage
+### Usage
 
 `CodeHighlight` highlight given code with [highlight.js](https://highlightjs.org/), it accepts `code` prop with string of
 code to highlight and `language` prop with language name. If language is not provided, `CodeHighlight` will assume that
@@ -131,6 +124,14 @@ Set `withLineNumbers=True`  to display line numbers alongside the code:
 
 
 .. exec::docs.code-highlight.inline
+
+
+
+### CSS Extensions
+
+As of DMC 1.2.0, `CodeHightlight` component styles are bundled automatically, so you no longer need to include a separate CSS file.
+If you're using an older version of DMC, refer to the [migration guide](/migration) for instructions on including optional stylesheets.
+
 
 ### Styles API
 
