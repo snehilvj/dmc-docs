@@ -1,5 +1,5 @@
 ---
-name: JsonViwer
+name: JsonViewer
 description: Interactive JSON data viewer with expand/collapse, type indicators and copy to clipboard
 endpoint: /components/json-viewer
 package: dash_mantine_components
@@ -18,25 +18,36 @@ Click a node to expand or collapse it and show or hide its contents.
 
 .. exec::docs.jsonviewer.usage
 
-
-
 ### Default expand depth
 
-Use `defaultExpandDepth` prop to control how many levels are expanded by default. The root node is always expanded. With `1` (default), nested objects and arrays of the root node are collapsed:
+Use the `defaultExpandDepth` prop to control how many levels are expanded by default. The root node is always expanded.
+With `defaultExpandDepth=1` (the default), nested objects and arrays of the root node are collapsed:
 
 .. exec::docs.jsonviewer.defaultexpanded
 
+`defaultExpandDepth` is applied only when the component mounts. If the `value` is updated in a callback, the expansion
+state is not reset automatically. You can either control the expanded nodes using `expandedPaths` (see the Expanded 
+Paths section below) or return a new `JsonViewer` component from the callback to reset the expansion state.
+
+The following example resets the component and reapply `defaultExpandDepth` when the data changes:
+
+.. exec::docs.jsonviewer.defaultexpandedcallback
+
+.. sourcetabs::docs/jsonviewer/data_update.py, docs/jsonviewer/defaultexpandedcallback.py
+    :defaultExpanded: false
+    :withExpandedButton: true
 
 ### Long arrays and objects
 
-Use `maxDisplayLength` prop (`100` by default) to limit the number of entries displayed for a single object or array. The rest of the entries are replaced with a "... N more items" row.
+Use the `maxDisplayLength` prop (`100` by default) to limit the number of entries displayed for a single object or 
+array. Remaining entries are replaced with a `"... N more items"` row.
 
-Set `groupArraysAfterLength` prop to a number to split longer arrays into collapsible `[start...end]` groups instead. `maxDisplayLength` does not apply to grouped arrays.
+Set `groupArraysAfterLength` to a number to split longer arrays into collapsible `[start...end]` groups instead.
+`maxDisplayLength` does not apply to grouped arrays.
 
-This example uses a plotly figure:
+The following example uses a Plotly figure to demonstrate these props:
 
 .. exec::docs.jsonviewer.longarrays
-
 
 ### Root name
 
@@ -167,7 +178,7 @@ dmc.JsonViewer(
 )
 ```
 
-### Default Expanded
+
 
 ###  Persistence
 
