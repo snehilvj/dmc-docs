@@ -40,17 +40,102 @@ This example displays the complete event data in a modal.
 ### View-specific props
 
 Use `dayViewProps`, `weekViewProps`, `monthViewProps` and `yearViewProps` to pass props
-to the corresponding view component, for example to set different time ranges for Day and Week views.
+to the corresponding view component.
 
-For more information on the props available, see the Mantine docs for each view component:
+For examples and more information on the props available, see the Mantine docs for each view component:
 
 * [DayView](https://mantine.dev/schedule/day-view/) - Single day with time slots
 * [WeekView](https://mantine.dev/schedule/week-view/) - Full week with time slots
 * [MonthView](https://mantine.dev/schedule/month-view/) - Calendar month grid
 * [YearView](https://mantine.dev/schedule/year-view/) - Full year overview
 
+#### Day View
 
-.. exec::docs.schedule.view_props
+The day view displays events for a single day in a time grid. Events are positioned according to their start and end times. Overlapping events are automatically arranged side by side.
+
+The following options are available:
+
+- Time range and intervals: Use `startTime` and `endTime` to set the visible time range. Set `intervalMinutes` to control the time slot size. The default is 15 minutes.
+
+- Initial scroll position: Use `startScrollTime` to set the initial scroll position, for example, to open the view at the start of business hours.
+- Time labels: Use `slotLabelInterval` to control how often time labels appear. Use `slotLabelFormat` to customize their format. By default, labels are displayed once per hour.
+- Grid lines: Set `withSubHourGridLines` to `false` to display only hourly grid lines while retaining smaller time intervals for event positioning.
+- All-day events: Events spanning an entire day are displayed in a dedicated section at the top. When there are more than two all-day events, additional events are accessible through a "+N more" indicator.
+- Overlapping events: Use `eventOverlapMode` to control how overlapping events are displayed. The default `columns` mode gives each event its own column. The `cascade` mode stacks events with an offset, keeping them wider when many events overlap. Use `eventOverlapRaiseDelay` to control the hover delay before a covered event is brought to the front.
+- Business hours: Use `businessHours` to define the business hours range and `highlightBusinessHours` to visually distinguish business hours from non-business hours.
+- Current time indicator: Set `withCurrentTimeIndicator` to display a line showing the current time. Use `withCurrentTimeBubble` to show or hide the time label. The indicator is displayed only for the current day by default.
+- Slot sizing: Use `slotHeight` to control the height of one hour of the time grid and `allDaySlotHeight` to control the height of the all-day section.
+- Header: Use `withHeader={false}` to hide the header controls. Use `headerFormat` to customize the date format displayed in the header.
+- Appearance: Use `radius` to customize the border radius of the view and events. Use `scrollAreaProps` to customize the scroll area.
+- Static mode: Set `mode="static"` to disable interactions.
+
+#### Week View
+
+The week view displays events for an entire week, with days arranged as columns and time slots within each day. Events are positioned according to their start and end times. Overlapping events are automatically arranged side by side.
+
+The following options are available:
+
+- Time range and intervals: Use `startTime` and `endTime` to set the visible time range. Set `intervalMinutes` to control the time slot size. The default is 60 minutes.
+
+- Initial scroll position: Use `startScrollTime` to set the initial scroll position, for example, to open the view at the start of business hours.
+- Time labels: Use `slotLabelInterval` to control how often time labels appear. Use `slotLabelFormat` to customize their format. By default, labels are displayed once per hour.
+- Grid lines: Set `withSubHourGridLines` to `false` to display only hourly grid lines while retaining smaller time intervals for event positioning.
+- Week configuration: Use `firstDayOfWeek` to set which day starts the week. Set `withWeekendDays` to `false` to hide weekend columns, and use `weekendDays` to specify which days are considered weekends. Use `withWeekNumber` to show or hide the week number.
+- Weekday labels: Use `weekdayFormat` to customize weekday labels and `weekLabelFormat` to customize the date range displayed in the header.
+- Highlight today: Use `highlightToday` to visually distinguish today's column.
+- All-day events: Events spanning an entire day are displayed in a separate section at the top of the view. Set `withAllDaySlots` to `false` to hide this section. Use `allDaySlotHeight` to control its height.
+- Background events: Events with `display="background"` shade the time slots they cover. Set `withInteractiveBackgroundEvents` to make them clickable.
+- Business hours: Use `businessHours` to define business hours. You can specify one range for all days or configure different ranges for individual days. Set `highlightBusinessHours` to visually distinguish business hours from non-business hours.
+- Current time indicator: A line showing the current time is displayed on today's column by default. Use `withCurrentTimeIndicator` to show or hide it and `withCurrentTimeBubble` to display the current time label. Set `forceCurrentTimeIndicator` to display the indicator on the same day of the week even when viewing a different week.
+- Overlapping events: Use `eventOverlapMode` to control how overlapping events are displayed. The default `columns` mode gives each event its own column. The `cascade` mode stacks events with an offset, keeping them wider when many events overlap. Use `eventOverlapRaiseDelay` to control the hover delay before a covered event is brought to the front.
+- Agenda view: Set `withAgenda` to display an Agenda button in the header. Clicking it opens a list of events for the current week.
+- Slot sizing: Use `slotHeight` to control the height of one hour of the time grid and `allDaySlotHeight` to control the height of the all-day section.
+- Header: Set `withHeader` to `false` to hide the header controls. Use `headerFormat` to customize the header date format.
+- Appearance: Use `radius` to customize the border radius of the view and events. Use `scrollAreaProps` to customize the scroll area.
+- Localization: Use `locale` to set the date formatting locale and `labels` to override UI text.
+- Static mode: Set `mode="static"` to disable interactions.
+
+#### Month View
+
+The month view displays events in a calendar grid, with each day showing event badges. Events spanning multiple days appear across the corresponding day cells.
+
+The following options are available:
+
+- Week configuration: Use `firstDayOfWeek` to set which day starts the week. Set `withWeekendDays` to `false` to hide weekend days, and use `weekendDays` to specify which days are considered weekends.
+
+- Week numbers: Set `withWeekNumbers` to display week numbers in the first column.
+- Weekday labels: Set `withWeekDays` to `false` to hide the weekday names. Use `weekdayFormat` to customize their format.
+- Outside days: Set `withOutsideDays` to `false` to hide days from the previous and next months that would otherwise fill the calendar grid.
+- Consistent weeks: Set `consistentWeeks` to `false` to display only the weeks that contain days in the current month, rather than always displaying six weeks.
+- Highlight today: Set `highlightToday` to `false` to disable highlighting the current day.
+- Event overflow: Use `maxEventsPerDay` to limit the number of visible events in each day. Additional events are accessible through a "+more" indicator. Use `moreEventsProps` to customize the indicator and its dropdown.
+- Recurring events: Recurring events are automatically expanded for the visible month. Recurrence rules, excluded dates, and modified occurrences are supported. Use `recurrenceExpansionLimit` to limit the number of generated instances per recurring event series.
+- Background events: Events with `display="background"` appear as full-width, semi-transparent blocks behind regular events, spanning the height of the day cells they cover. Set `withInteractiveBackgroundEvents` to make them clickable.
+- Agenda view: Set `withAgenda` to display an Agenda button in the header. Clicking it opens a list of events for the current month.
+- Header: Set `withHeader` to `false` to hide the header controls. Use `monthYearSelectProps`, `previousControlProps`, `nextControlProps`, `todayControlProps`, and `viewSelectProps` to customize individual header controls.
+- Appearance: Use `radius` to customize the border radius of events. Use `scrollAreaProps` to customize the scroll area.
+- Localization: Use `locale` to set the date formatting locale and `labels` to override UI text.
+- Static mode: Set `mode="static"` to disable interactions.
+
+
+#### Year View
+
+The year view displays all 12 months in a grid. Events are represented by colored dots in the corresponding day cells.
+
+The following options are available:
+
+- Week configuration: Use `firstDayOfWeek` to set which day starts the week. Set `withWeekendDays` to `false` to hide weekend columns, and use `weekendDays` to specify which days are considered weekends.
+
+- Week numbers: Set `withWeekNumbers` to display week numbers in each month.
+- Weekday labels: Set `withWeekDays` to `false` to hide weekday names. Use `weekdayFormat` to customize their format.
+- Outside days: Set `withOutsideDays` to `false` to hide days from adjacent months.
+- Highlight today: Set `highlightToday` to `false` to disable highlighting the current day.
+- Custom day content: Use `renderDay` to replace the default event indicators with custom content, such as event counts or badges.
+- Recurring events: Recurring events are automatically expanded for the visible year. Recurrence rules, excluded dates, and modified occurrences are supported. Use `recurrenceExpansionLimit` to limit the number of generated instances per recurring event series.
+- Header: Set `withHeader` to `false` to hide the header controls. Use `monthYearSelectProps`, `previousControlProps`, `nextControlProps`, `todayControlProps`, and `viewSelectProps` to customize individual header controls.
+- Appearance: Use `radius` to customize the border radius of the view.
+- Localization: Use `locale` to set the date formatting locale, `weekdayFormat` to customize weekday names, and `labels` to override UI text.
+- Static mode: Set `mode="static"` to disable interactions.
 
 
 ### Agenda view
@@ -219,16 +304,17 @@ events = [
 
 All events support the following properties:
 
-| Property | Description |
-| --- | --- |
-| `id` | Unique event identifier. |
-| `title` | Event title displayed in the schedule. |
-| `start` | Event start date and time. |
-| `end` | Event end date and time. |
-| `color` | Event background color. Accepts a Mantine theme color or CSS color. |
-| `variant` | Event style: `"filled"` or `"light"`. Defaults to `"light"`. |
-| `display` | Set to `"background"` to display the event as a full-width background block. Defaults to `"default"`. |
-| `payload` | Optional custom data attached to the event. |
+| Property     | Description |
+|--------------|  |
+| `id`         | Unique event identifier. |
+| `title`      | Event title displayed in the schedule. |
+| `start`      | Event start date and time. |
+| `end`        | Event end date and time. |
+| `color`      | Event background color. Accepts a Mantine theme color or CSS color. |
+| `variant`    | Event style: `"filled"` or `"light"`. Defaults to `"light"`. |
+| `display`    | Set to `"background"` to display the event as a full-width background block. Defaults to `"default"`. |
+| `payload`    | Optional custom data attached to the event. |
+| `resourceId` | Resource ID that this event belongs to, used by resource view components |
 
 The `start` and `end` properties accept date and time strings in `YYYY-MM-DD HH:mm:ss` format.
 
@@ -286,12 +372,18 @@ until the next restart. This can cause events to appear on the wrong date or at 
 the user's local time or update automatically, consider generating them in the browser using JavaScript.
 
 
+### Limitations 
+
+Some interactive features available in the Mantine components are not currently supported by DMC. These include event
+drag and drop, event resizing, external drag and drop, and drag-to-select time slots.
+
+
 ### Styles API
 
 .. styles_api_text::
 
 
-**Schedule selectors**
+Schedule selectors
 
 | Selector | Static selector | Description |
 |----------|----------------|-------------|

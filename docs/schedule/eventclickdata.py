@@ -1,6 +1,6 @@
 import json
 import dash_mantine_components as dmc
-from dash import Input, Output, State, callback
+from dash import Input, Output, callback
 from .data import events
 
 

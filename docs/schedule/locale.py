@@ -6,7 +6,7 @@ scripts = [
     "https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.18/locale/fr.min.js",  # french locale
 ]
 
-#app = Dash(external_scripts=scripts)
+# app = Dash(external_scripts=scripts)
 
 component = dmc.DatesProvider(
     dmc.Schedule(
