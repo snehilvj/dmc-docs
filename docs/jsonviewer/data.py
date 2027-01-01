@@ -1,3 +1,30 @@
+data_usage = {
+    "dataset": "iris",
+    "samples": 150,
+    "accuracy": 0.967,
+    "crossValidated": True,
+    "features": [
+        "sepal_length",
+        "sepal_width",
+        "petal_length",
+        "petal_width",
+    ],
+    "classes": {
+        "0": "setosa",
+        "1": "versicolor",
+        "2": "virginica",
+    },
+    "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": None,
+        "random_state": 42,
+    },
+    "source": "https://scikit-learn.org",
+}
+
+
+
+
 data = {
   "user": {
     "name": "John Doe",
@@ -24,19 +51,3 @@ data = {
   }
 }
 
-
-error_data = {
-    "timestamp": "2026-12-31T09:15:22",
-    "level": "ERROR",
-    "message": "Database connection failed",
-    "service": "user-service",
-    "exception": {
-        "type": "ConnectionTimeout",
-        "message": "Connection timed out after 30 seconds"
-    },
-    "request": {
-        "method": "POST",
-        "path": "/api/users",
-        "request_id": "req-12345"
-    }
-}

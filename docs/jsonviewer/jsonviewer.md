@@ -174,7 +174,7 @@ dmc.JsonViewer(
 
 ###  Persistence
 
-`JsonViewer` persists expanded nodes by default when `persistence=True`. The default `persisted_props` is ["expandedPaths"],
+`JsonViewer` persists expanded nodes by default when `persistence=True`. The default `persisted_props` is `["expandedPaths"]`,
 so users can refresh the page or return to the app and find the JSON tree in the same expanded state.
 
 See the [Persistence](/persistence) docs for details on persistence settings and storage options.
