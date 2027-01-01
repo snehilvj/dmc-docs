@@ -8,7 +8,7 @@ component = dmc.Badge(
         radius="xl",
         mr=5,
     ),
-    sx={"paddingLeft": 0},
+    pl=0,
     size="lg",
     radius="xl",
     color="teal",
