@@ -113,15 +113,23 @@ dmcfuncs.myFunction = (...args) => {
     console.log(args);
 };
 ```
-###  Returning a Component
 
-Its also possible to return React components.  To do this:
+### Returning a Component
 
-- Use `React.createElement()` (no JSX).
-- access DMC components by using  `window.dash_mantine_components`.
-- If you've imported other component libraries in your Dash app, you can use them too. For example  `window.dash_iconify`, `window.dash_core_components`, etc.
+It's also possible to return React components from a JavaScript function. To do this:
+- Use `React.createElement()` JSX is not supported.
+- Access DMC components using `window.dash_mantine_components`.
+- Access Mantine components directly using `MantineCore`. This is useful when you need Mantine components that aren't
+available as DMC wrappers, or when working with compound components.
+- Access [Mantine hooks](https://mantine.dev/hooks/package/) using `MantineHooks`.
+- If you've imported other component libraries in your Dash app, you can use them too. For example, `window.dash_iconify`
+and `window.dash_core_components`.
 
-See examples of including icons in the dropdown data in the `Select` section of the docs.
+
+See the [OverflowList HoverCard](/components/overflowlist) example for an example of using MantineCore components in a function-as-props callback.
+
+See examples of including Dash Iconify icons in the dropdown data in the `Select` section of the docs.
+
 
 ### Example: Components and passing extra options
 
@@ -274,52 +282,10 @@ dmcfuncs.renderBadge = function ({ option }) {
 };
 
 ```
+### Supported Props
 
-Supported props in V2
+JavaScript functions are supported by selected component props. See the individual component documentation for
+details and examples of which props support functions.
 
-The following props support JavaScript functions in Dash Mantine Components version >=2.0.0.
-If there’s a Mantine prop you’d like to see added, feel free to [open an issue on GitHub.](https://github.com/snehilvj/dash-mantine-components/issues)
-
-| Component        | Props                                     |
-|------------------|-------------------------------------------|
-| Slider           | label, scale                              |
-| RangeSlider      | label, scale                              |
-| Select           | renderOption, filter                      |
-| MultiSelect      | renderOption, filter                      |
-| TagsInput        | renderOption, filter                      |
-| DatePickerInput  | disabledDates                             |
-| DateInput        | disabledDates                             |
-| DateTimePicker   | disabledDates                             |
-| MonthPickerInput | disabledDates                             |
-| YearPickerInput  | disabledDates                             |
-| BarChart         | getBarColor, valueFormatter, tooltipProps |
-| AreaChart        | valueFormatter, tooltipProps              |
-| LineChart        | valueFormatter, tooltipProps              |
-| CompositeChart   | valueFormatter, tooltipProps              |
-| BubbleChart      | valueFormatter, tooltipProps              |
-| ScatterChart     | valueFormatter, tooltipProps              |
-
-
-
-
-
-Additional Supported props in V2.1.0
-
-
-| Component        | Props                                                             |
-|------------------|-------------------------------------------------------------------|
-| AutoComplete     | renderOption, filter                                              |
-| DatePickerInput  | getYearControlProps, getMonthControlProps, getDayProps, renderDay |
-| DateInput        | getYearControlProps, getMonthControlProps, getDayProps, renderDay |
-| DateTimePicker   | getYearControlProps, getMonthControlProps, getDayProps, renderDay |
-| MonthPickerInput | getYearControlProps, getMonthControlProps                         |
-| YearPickerInput  | getYearControlProps                                               |
-| Tree             | renderNode                                                        |
-
-
-Additional Supported props in V2.4.0
-
-| Component                                                                 | Props                                              |
-| ------------------------------------------------------------------------- | -------------------------------------------------- |
-| AreaChart, BarChart, BubbleChart, CompositeChart, LineChart, ScatterChart | xAxisProps, yAxisProps, gridProps, rightYAxisProps |
-| BubbleChart                                                               | zAxisProps                                         |
+Support is added over time. If there's a prop you'd like to use with a JavaScript function that isn't currently
+supported, feel free to open an issue on [GitHub](https://github.com/snehilvj/dash-mantine-components/issues).
